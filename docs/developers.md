@@ -1,5 +1,9 @@
 # Inside FIREWORKS
 
+![Signature → Record → Render](.gitbook/assets/developers.gif)
+
+The server checks the signature and holdings before saving the wish. The browser uses its design ID to rebuild the burst from particle coordinates.
+
 [Browse the source](https://github.com/hhd8ybdbkd-svg/FIREWORKS) · [Report an issue](https://github.com/hhd8ybdbkd-svg/FIREWORKS/issues)
 
 The standalone edition uses React and Vite for the interface, a Cloudflare Worker for the API, and D1 for wishes and wallet sessions.
@@ -39,3 +43,9 @@ The response includes the latest 40 verified wishes at most and the total count.
 Set the mint and origins in `lib/fireworks-config.ts`. Replace the placeholder D1 ID in `wrangler.toml` with your own database ID and run migrations against that database. Keep any custom `SOLANA_RPC_URL` in Worker secrets. Never commit credentials or session data.
 
 The [MIT license](https://github.com/hhd8ybdbkd-svg/FIREWORKS/blob/main/LICENSE) covers original code. See [credits](https://github.com/hhd8ybdbkd-svg/FIREWORKS/blob/main/CREDITS.md) for third-party references.
+
+## Ranking
+
+The feed returns the current Top 25 in `top`. Each wish includes a public `likes` count and a viewer-specific `liked` flag. A same-origin POST to `/api/launches` with `action: "like"`, a wish ID in `id` and a boolean `liked` sets the desired state. The signed session supplies the voter address.
+
+[The voting logic](https://github.com/hhd8ybdbkd-svg/FIREWORKS/blob/main/lib/wish-likes.ts) checks posting eligibility, rejects self-likes and locks both likes and removals at 00:00 UTC on January 1, 2027. The database enforces a unique wallet and wish pair. The 25 most-liked wishes share the creator fees.

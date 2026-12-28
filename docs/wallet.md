@@ -1,5 +1,9 @@
 # Connect your wallet
 
+![Connect → Sign → Verify](.gitbook/assets/wallet.gif)
+
+Connecting tells the site which address you chose. Signing proves you control it. The balance check comes next.
+
 Use the Solana account that holds $FIREWORKS. You can watch the sky without connecting.
 
 ## Phantom and Solflare on mobile

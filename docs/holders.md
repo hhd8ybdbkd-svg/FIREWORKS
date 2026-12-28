@@ -1,5 +1,9 @@
 # How holder verification works
 
+![Match mint → Add balances → Verify](.gitbook/assets/holders.gif)
+
+One wallet can hold the same token in several accounts. FIREWORKS adds only balances for the official mint and checks the total before every launch.
+
 **Any positive balance of the official $FIREWORKS token on Solana qualifies.** Launching a wish does not spend, transfer or burn tokens. There is no launch transaction or network fee.
 
 ## Identify the token

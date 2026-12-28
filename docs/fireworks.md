@@ -1,6 +1,9 @@
 # Choose a firework
 
-![Animated FIREWORKS emblem](.gitbook/assets/fireworks-logo-animated.gif)
+![Choose → Form → Fade](.gitbook/assets/fireworks.gif)
+
+Each design gives the sparks a different destination. Watch the outline form for a moment before the points of light fade.
+
 
 Tap the design name beside your wish to open the animated picker. The checkmark shows your selection. Tap another tile to switch.
 

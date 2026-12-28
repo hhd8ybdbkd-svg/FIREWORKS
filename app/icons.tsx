@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-export type IconName='burst'|'sound'|'mute'|'info'|'tune'|'launch'|'pause'|'play'|'copy'|'check'|'close'|'globe'|'message'|'clock'|'share'|'spark'|'ring'|'cascade'|'tap'|'arrow'|'x'|'replay'|'wishes'|'style'|'solana'|'wallet'|'shield'|'lock'|'logout'|'history';
+export type IconName='burst'|'sound'|'mute'|'info'|'tune'|'launch'|'pause'|'play'|'copy'|'check'|'close'|'globe'|'message'|'clock'|'share'|'spark'|'ring'|'cascade'|'tap'|'arrow'|'x'|'replay'|'wishes'|'style'|'solana'|'wallet'|'shield'|'lock'|'logout'|'history'|'github'|'gitbook'|'heart'|'liked';
 
 export function Icon({name,size=24,className}: {name:IconName,size?:number,className?:string}){
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,'');
@@ -80,6 +80,13 @@ export function Icon({name,size=24,className}: {name:IconName,size?:number,class
   art=<><path d="M9 12.5V6.3a1.8 1.8 0 0 1 3.6 0v5.2l.8-.9c.7-.6 1.6-.6 2.3 0l.6.5c.8-.65 2-.4 2.6.3l.6.6c1.2-.35 2.1.5 2.1 1.7v3.2c0 3-1.9 5-5.5 5h-2.7c-2.2 0-3.8-1.4-5-3.4L6 14.2c-.7-1.1.4-2.5 1.6-1.85L9 13" {...line}/><path d="M5.2 6.2H2.9m3.3-3-1.5-1.5m10.9 1.7 1.4-1.7" {...fine}/></>;break;
  case 'arrow':
   art=<path d="m9 6 6 6-6 6" {...line}/>;break;
+ case 'heart':
+ case 'liked':
+  art=<path {...line} fill={name==='liked'?ink:'none'} d="M12 21C9 18.5 2 14 2 8.5a5.5 5.5 0 0 1 10-3.1 5.5 5.5 0 0 1 10 3.1C22 14 15 18.5 12 21Z"/>;break;
+ case 'github':
+  art=<path fill={ink} d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.72-.23.72-.51v-1.96c-2.93.64-3.55-1.24-3.55-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.08 1.61 1.09 1.61 1.09.94 1.61 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.34-.26-4.79-1.17-4.79-5.19 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.34.11-2.79 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.52.11 2.79.68.73 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.96.71 1.95v2.88c0 .28.19.61.72.51A10.5 10.5 0 0 0 12 1.5Z"/>;break;
+ case 'gitbook':
+  art=<g><path fill={ink} d="M2.1 7.6 12 2.3a2 2 0 0 1 1.9 0l8 4.35a.95.95 0 0 1 0 1.68L12 13.7a2 2 0 0 1-1.9 0l-8-4.4a.96.96 0 0 1 0-1.7Z"/><path {...line} d="M21.7 11.6 12 16.8a2 2 0 0 1-1.9 0L4 13.5a1.65 1.65 0 0 0-1.6 2.9l7.7 4.2a2 2 0 0 0 1.9 0l9.7-5.2"/><path {...fine} d="m8 8.5 4.6-2.45"/></g>;break;
  case 'x':
   art=<path d="M3 3h5.2l5.1 6.6L19 3h2l-6.8 8L21.5 21h-5.2l-5.6-7.4L4.4 21H2.3l7.5-8.8L3 3Zm4.3 1.6H6l11.2 14.8h1.3L7.3 4.6Z" fill={ink} stroke={accentInk} strokeWidth=".28" strokeLinejoin="round"/>;break;
  }

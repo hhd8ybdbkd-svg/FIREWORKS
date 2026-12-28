@@ -1,5 +1,9 @@
 # Troubleshooting
 
+![Check site → Check wallet → Refresh](.gitbook/assets/help.gif)
+
+Start with the site address, then confirm the account in your wallet. Refresh the balance before retrying so you can tell a connection issue from a missing balance.
+
 ## The CA says “Not announced”
 
 The official mint has not been configured. Watching and replaying still work. Connecting another wallet won’t unlock sending.

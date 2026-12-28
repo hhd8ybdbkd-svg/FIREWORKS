@@ -1,6 +1,8 @@
 # FIREWORKS
 
-**Light up the sky with your $FIREWORKS**
+**Light up the sky with your $FIREWORKS and make a New Year’s wish!**
+
+When the countdown ends, the 25 most-liked wishes will share the creator fees.
 
 [Open the sky](https://fireworkscoin.fun) · [Documentation](docs/README.md) · [Follow on X](https://x.com/fireworksmeme)
 
@@ -39,3 +41,9 @@ Open the local URL printed by Wrangler. Restart the dev command after editing th
 The particle renderer lives in [app/portrait-fireworks.ts](app/portrait-fireworks.ts). The [wallet API](app/api/wallet/route.ts) handles authentication and the [launch API](app/api/launches/route.ts) checks eligibility before writing a wish.
 
 Original code is available under the [MIT license](LICENSE). Third-party marks and artwork remain subject to their respective owners' rights. See [visual references](CREDITS.md).
+
+## Likes and the Top 25
+
+Post a verified wish to unlock voting. Tap the heart on another wallet’s wish to like it, or tap again to remove your like. Each wallet has one like per wish. You cannot like your own wishes.
+
+When the countdown ends, the 25 most-liked wishes will share the creator fees. Voting closes on **January 1, 2027 at 00:00 UTC**. The Top 25 includes wishes with at least one like, ranked by likes across the entire public feed. Earlier wishes win ties.

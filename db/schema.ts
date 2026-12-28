@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, index, uniqueIndex } from 'drizzle-orm/sqlite-core';
 export const launches = sqliteTable('launches', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),
@@ -31,3 +31,9 @@ export const walletSessions = sqliteTable('wallet_sessions', {
   holderStatus: text('holder_status').notNull().default('pending'),
   checkedAt: integer('checked_at').notNull().default(0),
 }, table => [index('wallet_session_expires_idx').on(table.expiresAt)]);
+
+// One like per signed wallet per wish, regardless of how many wishes it posted.
+export const wishLikes = sqliteTable('wish_likes', {
+  wishId: text('wish_id').notNull().references(()=>launches.id),
+  voter: text('voter').notNull(),
+}, table => [uniqueIndex('wish_voter_unique').on(table.wishId,table.voter)]);

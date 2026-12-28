@@ -2,15 +2,21 @@
 
 ![The FIREWORKS emblem and colorful particle bursts over the waterfront](.gitbook/assets/fireworks-social-2027.jpg)
 
-**Light up the sky with your $FIREWORKS**
+**Light up the sky with your $FIREWORKS and make a New Year’s wish!**
+
+When the countdown ends, the 25 most-liked wishes will share the creator fees.
 
 What would you wish for in 2027? Write it in 72 characters, choose a firework and watch it take shape above the skyline. Someone celebrating on the other side of the world can open your link and see it all over again.
 
 [Open the live sky](https://fireworkscoin.fun) · [Follow FIREWORKS on X](https://x.com/fireworksmeme)
 
-## One sky, many midnights
+## One sky, one countdown
 
-The countdown follows your device’s local time. If it’s midnight in Amsterdam and still afternoon in New York, both cities see the same wish feed. The number beside **Live sky** counts verified launches across the community.
+![Midnight → Your wish → Shared sky](.gitbook/assets/README.gif)
+
+Voting ends worldwide on January 1, 2027 at 00:00 UTC.
+
+The number beside **Live sky** counts verified launches across the community.
 
 **Here to watch?** Open [Live wishes](replay.md) and tap any wish to replay it. Anyone can watch without a wallet.
 
