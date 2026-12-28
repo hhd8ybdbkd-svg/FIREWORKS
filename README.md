@@ -2,7 +2,7 @@
 
 **Light up the sky with your $FIREWORKS**
 
-[Open the sky](https://fireworkscoin.fun) · [Follow on X](https://x.com/fireworksmeme)
+[Open the sky](https://fireworkscoin.fun) · [Documentation](docs/README.md) · [Follow on X](https://x.com/fireworksmeme)
 
 FIREWORKS is a shared New Year 2027 celebration on Solana. Watch the countdown to local midnight, choose a particle formation and send a wish. Anyone can watch and replay fireworks.
 

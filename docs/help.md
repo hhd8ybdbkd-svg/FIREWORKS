@@ -1,0 +1,25 @@
+# Troubleshooting
+
+## The CA says “Not announced”
+
+The official mint has not been configured. Watching and replaying still work. Connecting another wallet won’t unlock sending.
+
+## My wallet opens but the site still says “Connect wallet”
+
+Finish connecting inside the wallet browser. If you returned to Safari, switch back to the wallet app. [See the mobile walkthrough](wallet.md).
+
+## I signed but verification expired
+
+Start a new connection and sign the latest message within five minutes. Each challenge can be used once.
+
+## My balance looks wrong
+
+Check the wallet address, Solana network and full mint address. Open **Your wallet** and tap **Check**. A previous wish shows the balance at the time you sent it.
+
+## Verification is temporarily unavailable
+
+The server couldn’t confirm the balance. Wait briefly and try **Check** again. This message does not establish that the account has zero tokens.
+
+## I tapped launch twice
+
+Look under **My wishes** before retrying. The app limits new launches to one every five seconds. Use **Replay** if you just want to see the same burst again.
