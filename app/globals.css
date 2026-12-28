@@ -741,3 +741,9 @@ html:has(.intro-screen){overflow:hidden}
 .receipt-head .like-btn{margin-left:auto}
 @media(max-width:440px){.receipt-head .receipt-preset{display:none}.rank-tabs .all-wishes{padding:0 8px;font-size:12px}.wish-entry .wish-wallet-line small{display:none}}
 @media(max-height:500px){.intro-showcase{height:30dvh}.intro-brand{gap:3px}.intro-content{gap:6px}}
+@media(min-width:381px) and (max-width:409px){
+ .topbar{padding-inline:13px}
+ .topbar .wordmark{gap:7px}
+ .topbar .wordmark b{font-size:15px}
+ .topbar .wordmark .brand-mark{width:35px;height:35px}
+}
