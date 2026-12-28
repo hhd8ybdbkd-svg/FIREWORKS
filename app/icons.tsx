@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-export type IconName='burst'|'sound'|'mute'|'info'|'tune'|'launch'|'pause'|'play'|'copy'|'check'|'close'|'globe'|'message'|'clock'|'share'|'spark'|'ring'|'cascade'|'tap'|'arrow'|'x'|'replay'|'wishes'|'style'|'solana'|'wallet'|'shield'|'lock'|'logout'|'history'|'github'|'gitbook'|'heart'|'liked';
+export type IconName='burst'|'sound'|'mute'|'info'|'tune'|'launch'|'pause'|'play'|'copy'|'check'|'close'|'globe'|'message'|'clock'|'share'|'spark'|'ring'|'cascade'|'tap'|'arrow'|'x'|'replay'|'wishes'|'style'|'solana'|'wallet'|'shield'|'lock'|'logout'|'history'|'github'|'gitbook'|'heart'|'liked'|'menu'|'external';
 
 export function Icon({name,size=24,className}: {name:IconName,size?:number,className?:string}){
  const id=useId().replace(/[^a-zA-Z0-9_-]/g,'');
@@ -83,6 +83,10 @@ export function Icon({name,size=24,className}: {name:IconName,size?:number,class
  case 'heart':
  case 'liked':
   art=<path {...line} fill={name==='liked'?ink:'none'} d="M12 21C9 18.5 2 14 2 8.5a5.5 5.5 0 0 1 10-3.1 5.5 5.5 0 0 1 10 3.1C22 14 15 18.5 12 21Z"/>;break;
+ case 'menu':
+  art=<path {...line} strokeWidth={2} d="M3.5 5.5h17M3.5 12h17M3.5 18.5h17"/>;break;
+ case 'external':
+  art=<path {...line} strokeWidth={2} d="M5 19 18.5 5.5M7 5.5h11.5V17"/>;break;
  case 'github':
   art=<path fill={ink} d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.72-.23.72-.51v-1.96c-2.93.64-3.55-1.24-3.55-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.08 1.61 1.09 1.61 1.09.94 1.61 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.34-.26-4.79-1.17-4.79-5.19 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.34.11-2.79 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.52.11 2.79.68.73 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.96.71 1.95v2.88c0 .28.19.61.72.51A10.5 10.5 0 0 0 12 1.5Z"/>;break;
  case 'gitbook':

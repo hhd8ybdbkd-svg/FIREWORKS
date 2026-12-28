@@ -218,18 +218,39 @@ export default function Home(){
   return <><main className="app" inert={introActive}>
     <header className="topbar">
       <a className="wordmark" href="/" aria-label="FIREWORKS home"><BrandMark size={39}/><span><b>$FIREWORKS</b><small>New Year 2027</small></span></a>
-      <div className="header-resources">
+      <div className="top-actions">
+        <button className={'icon-btn wallet-nav'+(wallet?' wallet-connected':'')+(holder?' wallet-verified':'')} onClick={openWallet} title={wallet?'Your wallet':'Connect Wallet'} aria-label={wallet?'Your wallet':'Connect Wallet'}><Icon name={holder?'shield':'wallet'} size={23}/><span className="wallet-nav-label">{wallet?(holder?'Holder':wallet.address.slice(0,4)+'…'+wallet.address.slice(-4)):'Connect Wallet'}</span>{wallet&&<span className="wallet-nav-dot"/>}</button>
+        <button className="icon-btn menu-trigger" popoverTarget="project-menu" aria-label="Menu" title="Menu">
+          <Icon name="menu" size={24}/>
+        </button>
+      </div>
+      <nav id="project-menu" popover="auto" aria-label="FIREWORKS menu" onClick={e=>{
+        if((e.target as Element).closest('a,.menu-about'))e.currentTarget.hidePopover();
+      }}>
+        <div className="menu-head"><strong>Menu</strong><button className="icon-btn" popoverTarget="project-menu" popoverTargetAction="hide" aria-label="Close menu"><Icon name="close" size={20}/></button></div>
+        <span className="menu-section">Contract address</span>
       <div className={'ca-block'+(CONTRACT_ADDRESS?' ca-active':'')} aria-label="Solana contract address">
         <span className="ca-label"><Icon name="solana" size={18}/><span>CA</span></span>
         <span className="ca-address" title={CONTRACT_ADDRESS||'Contract address not announced'} aria-label={CONTRACT_ADDRESS||'Contract address not announced'}>{CONTRACT_ADDRESS?<><code className="ca-full">{CONTRACT_ADDRESS}</code><code className="ca-short">{CONTRACT_ADDRESS.slice(0,9)}…{CONTRACT_ADDRESS.slice(-7)}</code></>:<span>Not announced</span>}</span>
         <button type="button" className="ca-copy" disabled={!CONTRACT_ADDRESS} onClick={copyContract} aria-label={caCopied?'Contract address copied':'Copy contract address'} title={CONTRACT_ADDRESS?(caCopied?'Copied':'Copy contract address'):'Contract address not announced'}><Icon name={caCopied?'check':'copy'} size={18}/><span>{caCopied?'Copied':'Copy'}</span></button>
       </div>
-      <nav className="top-actions project-links" aria-label="Project links">
-        <a className="icon-btn" href="https://github.com/hhd8ybdbkd-svg/FIREWORKS" target="_blank" rel="noopener noreferrer" aria-label="FIREWORKS on GitHub" title="GitHub"><Icon name="github" size={23}/></a>
-        <a className="icon-btn" href="https://docs.fireworkscoin.fun/" target="_blank" rel="noopener noreferrer" aria-label="FIREWORKS documentation on GitBook" title="GitBook"><Icon name="gitbook" size={23}/></a>
+        <div className="menu-group">
+          <button type="button" className="menu-item" role="switch" aria-label="Sound" aria-checked={sound} onClick={toggleSound}>
+            <Icon name={sound?'sound':'mute'} size={22}/>Sound<span className="menu-switch"/>
+          </button>
+          <button type="button" className="menu-item menu-about" onClick={()=>setInfo(true)}><Icon name="info" size={22}/>About FIREWORKS<Icon name="arrow" size={16}/></button>
+        </div>
+        <span className="menu-section">Project links</span>
+        {([
+          ['x','Follow on X',X_LINK],
+          ['github','GitHub','https://github.com/hhd8ybdbkd-svg/FIREWORKS'],
+          ['gitbook','GitBook','https://docs.fireworkscoin.fun/']
+        ] as const).map(([icon,label,url])=>
+          <a key={icon} className="menu-item" href={url} target="_blank" rel="noopener noreferrer">
+            <Icon name={icon} size={22}/>{label}<Icon name="external" size={16}/>
+          </a>
+        )}
       </nav>
-      </div>
-      <div className="top-actions"><button className={'icon-btn wallet-nav'+(wallet?' wallet-connected':'')+(holder?' wallet-verified':'')} onClick={openWallet} title={wallet?'Your wallet':'Connect wallet'} aria-label={wallet?'Your wallet':'Connect wallet'}><Icon name={holder?'shield':'wallet'} size={23}/><span className="wallet-nav-label">{wallet?(holder?'Holder':wallet.address.slice(0,4)+'…'+wallet.address.slice(-4)):'Connect wallet'}</span>{wallet&&<span className="wallet-nav-dot"/>}</button><button className={'icon-btn sound '+(sound?'on':'')} onClick={toggleSound} title={sound?'Mute sound':'Enable sound'} aria-label={sound?'Mute sound':'Enable sound'}><Icon name={sound?'sound':'mute'} size={23}/></button><a className="icon-btn header-x" href={X_LINK} target="_blank" rel="noopener noreferrer" aria-label={X_PROFILE_URL?'FIREWORKS on X':'Share FIREWORKS on X'} title={X_PROFILE_URL?'FIREWORKS on X':'Share FIREWORKS on X'}><Icon name="x" size={23}/></a><button className="icon-btn info-btn" onClick={()=>setInfo(true)} title="About FIREWORKS" aria-label="About FIREWORKS"><Icon name="info" size={23}/></button></div>
     </header>
     <div className="app-layout">
       <section className="sky" aria-label="Interactive fireworks sky" onClick={(event)=>{if(!holder)return;if((event.target as HTMLElement).closest('button,a,input,.countdown-block,.sky-top'))return;const canvas=event.currentTarget.querySelector('canvas');if(!canvas)return;const el=canvas.getBoundingClientRect();if(event.clientY<el.top)return;launcher.current({id:'preview',walletAddress:'',balanceAtomic:'0',tokenDecimals:0,wish:'',color,shape:'portrait',createdAt:Date.now()},(event.clientX-el.left)/el.width,(event.clientY-el.top)/el.height)}}>

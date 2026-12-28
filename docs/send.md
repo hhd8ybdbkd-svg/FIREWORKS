@@ -14,7 +14,7 @@ Your **message, wallet address and balance at launch** will be visible to everyo
 
 ## Your first launch
 
-1. Open [FIREWORKS](https://fireworkscoin.fun). Check the **CA** bar for the official Solana mint.
+1. Open [FIREWORKS](https://fireworkscoin.fun). Open **Menu** and check the **CA** bar for the official Solana mint.
 2. [Connect your wallet](wallet.md) and sign the verification message. Wait for the **Holder** badge.
 3. Under **Send your wish**, write up to **72 characters**. Use the counter to see how much room you have left.
 4. Tap the current firework name and [pick a design](fireworks.md). One tap selects it.

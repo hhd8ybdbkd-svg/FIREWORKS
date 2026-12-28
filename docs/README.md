@@ -20,7 +20,7 @@ The number beside **Live sky** counts verified launches across the community.
 
 **Here to watch?** Open [Live wishes](replay.md) and tap any wish to replay it. Anyone can watch without a wallet.
 
-**Ready to send one?** Launches are reserved for [verified $FIREWORKS holders](holders.md). Check the **CA** bar on the site first. While it reads **Not announced**, sending is locked.
+**Ready to send one?** Launches are reserved for [verified $FIREWORKS holders](holders.md). Open **Menu** and check the **CA** bar first. While it reads **Not announced**, sending is locked.
 
 ## Start here
 

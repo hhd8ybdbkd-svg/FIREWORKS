@@ -8,7 +8,7 @@ One wallet can hold the same token in several accounts. FIREWORKS adds only bala
 
 ## Identify the token
 
-The **CA** bar at the top of [fireworkscoin.fun](https://fireworkscoin.fun) shows the official mint address when configured. Use **Copy** and compare the entire address. Different tokens can share a name and ticker.
+The **CA** bar inside **Menu** on [fireworkscoin.fun](https://fireworkscoin.fun) shows the official mint address when configured. Use **Copy** and compare the entire address. Different tokens can share a name and ticker.
 
 While the bar says **Not announced**, no token can unlock launches.
 
