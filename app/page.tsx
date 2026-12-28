@@ -115,7 +115,7 @@ function IntroLoader(){
     <div className="intro-stars" aria-hidden="true">{Array.from({length:30},(_,i)=><i key={i} style={{'--sx':((i*37+9)%100)+'%','--sy':((i*23+11)%100)+'%','--sd':((i%7)*.19)+'s','--ss':(i%4===0?'2px':'1px')} as React.CSSProperties}/>)}</div>
     <div className="intro-content">
       <div className="intro-showcase" aria-hidden="true"><canvas ref={ref} className="intro-fireworks"/></div>
-      <div className="intro-brand"><span className="intro-year">2027</span><strong>FIREWORKS</strong><p>{SLOGAN}</p><small>{REWARDS}</small></div>
+      <div className="intro-brand"><span className="intro-year">2027</span><strong>FIREWORKS</strong></div>
       <div className="intro-progress" aria-hidden="true"><span/></div>
     </div>
   </div>
