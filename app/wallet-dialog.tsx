@@ -28,7 +28,7 @@ export function WalletDialog({controller,onClose,renderWish}:{controller:WalletC
   </div>
   {!wallet?<><div className="wallet-options">{choices.map(name=><button key={name} type="button" className="wallet-option" disabled={!!busy} onClick={()=>connect(name)}><WalletLogo name={name}/><span className="wallet-option-text"><strong>{name}</strong><small>{detected.includes(name)?'Detected wallet':mobile?'Open wallet app':'Get wallet'}</small></span><Icon name="arrow" size={19}/></button>)}</div><div className="wallet-safe"><Icon name="shield" size={18}/><span>Sign one message to verify. Your address and balance are public when you send a wish. No transaction or token approval.</span></div></>:<>
     <div className="fw-holding" aria-live="polite">
-      <div className="fw-balance-line"><span><Icon name="solana" size={16}/> {TOKEN_LABEL}</span>
+      <div className="fw-balance-line"><span><Icon name="burst" size={18}/> {TOKEN_LABEL}</span>
       <span className={holder?'fw-ok':''}>{busy?'Checking…':status}{holder&&<Icon name="shield" size={16}/>}</span></div>
       <div className="fw-balance-line"><strong>{wallet.balanceAtomic===null?'—':formatHoldingAmount(wallet.balanceAtomic,wallet.tokenDecimals)}</strong>
       {!pending&&<button type="button" className="fw-recheck" disabled={!!busy} onClick={refresh} aria-label="Refresh holdings"><Icon name="replay" size={17}/>{unavailable?'Retry':'Refresh'}</button>}</div>
