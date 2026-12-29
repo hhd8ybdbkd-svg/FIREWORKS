@@ -1,4 +1,8 @@
-# Troubleshooting
+# 🎆 Troubleshooting
+
+{% hint style="success" %}
+**The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
+{% endhint %}
 
 ![Check site → Check wallet → Refresh](.gitbook/assets/help.gif)
 

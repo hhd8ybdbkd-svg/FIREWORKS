@@ -1,4 +1,8 @@
-# Replay and share
+# 🎆 Replay and share
+
+{% hint style="success" %}
+**The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
+{% endhint %}
 
 ![Find a wish → Replay → Share](.gitbook/assets/replay.gif)
 
@@ -22,4 +26,4 @@ Sending a link in a private chat doesn’t make the wish private. Its message, a
 
 Post a verified wish to unlock voting. Tap the heart on another wallet’s wish to like it, or tap again to remove your like. Each wallet has one like per wish. You cannot like your own wishes.
 
-When the countdown ends, the 25 most-liked wishes will share the creator fees. Voting closes on **January 1, 2027 at 00:00 UTC**. The Top 25 includes wishes with at least one like, ranked by likes across the entire public feed. Earlier wishes win ties.
+The Top 25 includes wishes with at least one like, ranked by likes across the entire public feed. Earlier wishes win ties.

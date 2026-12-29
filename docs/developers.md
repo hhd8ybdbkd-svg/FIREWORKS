@@ -1,4 +1,8 @@
-# Inside FIREWORKS
+# 🎆 Inside FIREWORKS
+
+{% hint style="success" %}
+**The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
+{% endhint %}
 
 ![Signature → Record → Render](.gitbook/assets/developers.gif)
 
@@ -47,4 +51,4 @@ The [MIT license](https://github.com/hhd8ybdbkd-svg/FIREWORKS/blob/main/LICENSE)
 
 The feed returns the current Top 25 in `top`. Each wish includes a public `likes` count and a viewer-specific `liked` flag. A same-origin POST to `/api/launches` with `action: "like"`, a wish ID in `id` and a boolean `liked` sets the desired state. The signed session supplies the voter address.
 
-[The voting logic](https://github.com/hhd8ybdbkd-svg/FIREWORKS/blob/main/lib/wish-likes.ts) checks posting eligibility, rejects self-likes and locks both likes and removals at 00:00 UTC on January 1, 2027. The database enforces a unique wallet and wish pair. The 25 most-liked wishes share the creator fees.
+[The voting logic](https://github.com/hhd8ybdbkd-svg/FIREWORKS/blob/main/lib/wish-likes.ts) checks posting eligibility, rejects self-likes and locks both likes and removals at 00:00 UTC on January 1, 2027. The database enforces a unique wallet and wish pair.

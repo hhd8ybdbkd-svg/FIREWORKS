@@ -3,9 +3,13 @@ cover: .gitbook/assets/skyline-2027.jpg
 coverY: 0
 ---
 
-# Fireworks
+# 🎆 Fireworks
 
 **Make a wish. Light up the sky with $FIREWORKS.**
+
+{% hint style="success" %}
+**The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
+{% endhint %}
 
 [Send your wish](https://fireworkscoin.fun/) · [Explore all 18 fireworks](fireworks.md)
 
@@ -39,8 +43,6 @@ Anyone can watch without a wallet. Open **Live wishes** to replay a firework or 
 ## The midnight countdown
 
 ![A wish rises into the shared sky](.gitbook/assets/README.gif)
-
-Voting closes worldwide on **January 1, 2027 at 00:00 UTC**. The 25 most-liked wishes share the creator fees.
 
 - Each wallet has one active wish. Replacing it removes the previous link and resets its likes.
 - Post a wish to vote. You can like each other wallet’s wish once. You can’t like your own.

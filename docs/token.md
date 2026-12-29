@@ -1,4 +1,8 @@
-# Token
+# 🎆 Token
+
+{% hint style="success" %}
+**The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
+{% endhint %}
 
 **$FIREWORKS · Solana**
 
@@ -16,4 +20,4 @@ Each wallet gets one active wish. Confirming a replacement removes the old wish,
 
 ## Voting
 
-After posting, you can like each other wallet’s wish once. You can’t like your own. The 25 most-liked wishes share the creator fees when voting closes on January 1, 2027 at 00:00 UTC. Earlier wishes win ties.
+After posting, you can like each other wallet’s wish once. You can’t like your own. Earlier wishes win ties.
