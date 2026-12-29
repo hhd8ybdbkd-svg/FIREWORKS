@@ -765,3 +765,19 @@ html:has(.intro-screen){overflow:hidden}
  .topbar .top-actions .wallet-nav svg{display:none}
  .topbar .wallet-nav-label{font-size:11.5px}
 }
+
+/* Compact navigation */
+#project-menu{padding:10px 12px 12px;width:min(344px,calc(100% - 24px));border-radius:22px;background:radial-gradient(ellipse at 0 0,#45226644,transparent 58%) padding-box,linear-gradient(145deg,#141220,#0e1018) padding-box,var(--metal-rim-muted) border-box}
+#project-menu .menu-head{padding:0 0 8px 9px}
+#project-menu .menu-head strong{font-size:18px;letter-spacing:-.4px}
+#project-menu .menu-head button{width:44px;height:44px;background:transparent;border:none;box-shadow:none}
+#project-menu .ca-block{margin:0 0 6px;padding:0 10px 0 12px;height:46px;background:#09091488;border:1px solid #373342;box-shadow:none;border-radius:13px}
+#project-menu .ca-label{gap:9px;font-size:13px;letter-spacing:0;text-transform:none}
+#project-menu .ca-block:not(.ca-active) .ca-address{border:0;margin-left:auto;flex:0 1 auto;padding:0;color:#b5aec5}
+#project-menu .ca-address:before{display:none}
+#project-menu .menu-group{padding:0 0 6px;margin-bottom:6px;border-color:#39344599}
+#project-menu .menu-item{padding:0 9px;min-height:50px;gap:12px;font-size:14px;letter-spacing:-.15px}
+#project-menu .menu-item>svg:first-child{box-sizing:border-box;width:32px;height:32px;flex:none;padding:6px;border-radius:11px;background:linear-gradient(135deg,#36244b,#191827 54%,#12362f) padding-box,var(--metal-rim-muted) border-box;border:1px solid transparent;filter:none}
+#project-menu .menu-item>svg:last-child{opacity:.68}
+#project-menu .menu-item small{font-size:12px;font-weight:450;color:#b8b2c9;letter-spacing:0}
+#project-menu .menu-item:active{background:#aa94d41a}

@@ -228,11 +228,11 @@ export default function Home(){
         if((e.target as Element).closest('a,.menu-about'))e.currentTarget.hidePopover();
       }}>
         <div className="menu-head"><strong>Menu</strong><button className="icon-btn" popoverTarget="project-menu" popoverTargetAction="hide" aria-label="Close menu"><Icon name="close" size={20}/></button></div>
-        <span className="menu-section">Contract address</span>
+
       <div className={'ca-block'+(CONTRACT_ADDRESS?' ca-active':'')} aria-label="Solana contract address">
-        <span className="ca-label"><Icon name="solana" size={18}/><span>CA</span></span>
+        <span className="ca-label"><Icon name="solana" size={18}/><span>{CONTRACT_ADDRESS?"CA":"Contract"}</span></span>
         <span className="ca-address" title={CONTRACT_ADDRESS||'Contract address not announced'} aria-label={CONTRACT_ADDRESS||'Contract address not announced'}>{CONTRACT_ADDRESS?<><code className="ca-full">{CONTRACT_ADDRESS}</code><code className="ca-short">{CONTRACT_ADDRESS.slice(0,9)}…{CONTRACT_ADDRESS.slice(-7)}</code></>:<span>Not announced</span>}</span>
-        <button type="button" className="ca-copy" disabled={!CONTRACT_ADDRESS} onClick={copyContract} aria-label={caCopied?'Contract address copied':'Copy contract address'} title={CONTRACT_ADDRESS?(caCopied?'Copied':'Copy contract address'):'Contract address not announced'}><Icon name={caCopied?'check':'copy'} size={18}/><span>{caCopied?'Copied':'Copy'}</span></button>
+        {CONTRACT_ADDRESS&&<button type="button" className="ca-copy" onClick={copyContract} aria-label={caCopied?'Contract address copied':'Copy contract address'} title={CONTRACT_ADDRESS?(caCopied?'Copied':'Copy contract address'):'Contract address not announced'}><Icon name={caCopied?'check':'copy'} size={18}/><span>{caCopied?'Copied':'Copy'}</span></button>}
       </div>
         <div className="menu-group">
           <button type="button" className="menu-item" role="switch" aria-label="Sound" aria-checked={sound} onClick={toggleSound}>
@@ -240,14 +240,14 @@ export default function Home(){
           </button>
           <button type="button" className="menu-item menu-about" onClick={()=>setInfo(true)}><Icon name="info" size={22}/>About FIREWORKS<Icon name="arrow" size={16}/></button>
         </div>
-        <span className="menu-section">Project links</span>
+
         {([
           ['x','Follow on X',X_LINK],
           ['github','GitHub','https://github.com/hhd8ybdbkd-svg/FIREWORKS'],
           ['gitbook','GitBook','https://docs.fireworkscoin.fun/']
         ] as const).map(([icon,label,url])=>
           <a key={icon} className="menu-item" href={url} target="_blank" rel="noopener noreferrer">
-            <Icon name={icon} size={22}/>{label}<Icon name="external" size={16}/>
+            <Icon name={icon} size={21}/><span>{label}{icon!=="x"&&<small> ({icon==="github"?"open source":"docs"})</small>}</span><Icon name="external" size={16}/>
           </a>
         )}
       </nav>
