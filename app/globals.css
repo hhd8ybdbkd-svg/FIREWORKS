@@ -823,4 +823,3 @@ html:has(.sky-film[open]){overflow:hidden}
 .film-gesture{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:7%;cursor:pointer;color:white;background:linear-gradient(transparent 45%,#03020cd9);font-size:clamp(14px,2vw,18px);font-weight:600;text-shadow:0 2px 6px black}
 .film-gesture:focus-visible{outline:2px solid #65ffcc;outline-offset:-4px}
 .sky-film .film-gesture{background:linear-gradient(transparent 46%,#040414ed),url(https://fireworkscoin.fun/solana-fireworks-2027.jpg) center/cover no-repeat;z-index:1;touch-action:manipulation;text-decoration:none}
-.sky-film .film-sound{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:4%;color:white;font-size:13px;font-weight:600;cursor:pointer;text-shadow:0 1px 5px #000;touch-action:manipulation}
