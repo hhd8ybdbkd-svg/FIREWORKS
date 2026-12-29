@@ -30,7 +30,7 @@ export async function POST(req:Request){
    if(body.action==='refresh'){
      const session=await getWalletSession(req);
      if(!session)return privateJson({error:'Please reconnect your wallet.'},401);
-     const wallet=await walletIdentity(session,Date.now()-session.checkedAt>=5000);return privateJson({wallet,mintConfigured:wallet.mintConfigured});
+     const wallet=await walletIdentity(session,session.holderStatus==="unavailable"||Date.now()-session.checkedAt>=5000);return privateJson({wallet,mintConfigured:wallet.mintConfigured});
    }
    if(body.action==='challenge'){
      const address=typeof body.address==='string'?body.address:'';

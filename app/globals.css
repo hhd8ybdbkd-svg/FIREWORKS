@@ -781,3 +781,19 @@ html:has(.intro-screen){overflow:hidden}
 #project-menu .menu-item>svg:last-child{opacity:.68}
 #project-menu .menu-item small{font-size:12px;font-weight:450;color:#b8b2c9;letter-spacing:0}
 #project-menu .menu-item:active{background:#aa94d41a}
+
+.wallet-modal .fw-account-heading{display:flex;align-items:center;gap:12px;padding:4px 44px 4px 0}
+.fw-account-heading img{border-radius:14px;box-shadow:0 0 0 1px #453950,0 4px 18px #09071388}
+.fw-account-heading h2{font-size:21px;letter-spacing:-.7px;line-height:1.2;margin:0}
+.fw-account-heading small,.fw-address{color:#bab4cb;font-size:13px;font-weight:500;line-height:1.5}
+.fw-address{display:flex;align-items:center;gap:8px;background:none;padding:4px 10px 4px 0;margin-bottom:-4px;font-variant-numeric:tabular-nums}
+.fw-holding{display:grid;gap:9px;padding:16px;border:1px solid transparent;border-radius:18px;background:linear-gradient(116deg,#211832,#11121e 57%,#0d2525) padding-box,var(--metal-rim-muted) border-box}
+.fw-balance-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fw-balance-line span,.fw-recheck{display:flex;align-items:center;gap:6px;color:#d0c8e0;font-size:12px;font-weight:600}
+.fw-balance-line .fw-ok{color:#84f7c3}
+.fw-balance-line strong{font-size:clamp(20px,6.6vw,29px);line-height:1.16;letter-spacing:-.7px;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+.fw-recheck{padding:0 13px;min-height:44px;background:var(--prism-glass),var(--metal-rim-active) border-box;border:1px solid transparent;border-radius:14px;color:#ecfff9}
+.fw-holding small,.fw-mint-note{color:#c1bace;font-size:12px;line-height:1.45}
+.fw-mint-note{text-align:center;color:#aba4bd}
+.wallet-modal .wallet-disconnect{background:none;border:none;box-shadow:none;font-size:14px;color:#d1c9df}
+.wallet-modal .wallet-disconnect:hover{background:#ffffff08}

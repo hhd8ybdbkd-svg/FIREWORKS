@@ -36,14 +36,25 @@ export async function getWalletSession(req:Request){
   return rows[0]||null;
 }
 type Session=typeof walletSessions.$inferSelect;
+const endpoints=()=>env.SOLANA_RPC_URL?[env.SOLANA_RPC_URL]:["https://api.mainnet.solana.com","https://solana-rpc.publicnode.com"];
+async function readBalance(address:string,rpc:string):Promise<Holding>{
+ const provider=endpoints().indexOf(rpc);
+ try{
+   const response=await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getTokenAccountsByOwner',params:[address,{mint:CONTRACT_ADDRESS},{encoding:'jsonParsed',commitment:'confirmed'}]}),signal:AbortSignal.timeout(6000)});
+   if(!response.ok){console.warn('Balance HTTP',provider,response.status);return noHolding('unavailable')}
+   const payload=await response.json() as {error?:{code?:number}};
+   const holding=parseHoldingResponse(payload,address,CONTRACT_ADDRESS);
+   if(holding.status==='unavailable')console.warn('Balance RPC',provider,Number(payload?.error?.code)||'invalid');
+   return holding;
+ }catch(e){console.warn('Balance transport',provider,e instanceof Error?e.name:'failure');return noHolding('unavailable')}
+}
 export async function checkHolder(address:string):Promise<Holding>{
-  if(!mintConfigured)return noHolding('pending');
-  try{
-    const rpc=env.SOLANA_RPC_URL||'https://api.mainnet.solana.com';
-    const resp=await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getTokenAccountsByOwner',params:[address,{mint:CONTRACT_ADDRESS},{encoding:'jsonParsed',commitment:'confirmed'}]}),signal:AbortSignal.timeout(7000)});
-    if(!resp.ok)return noHolding('unavailable');
-    return parseHoldingResponse(await resp.json(),address,CONTRACT_ADDRESS);
-  }catch{return noHolding('unavailable')}
+ if(!mintConfigured)return noHolding('pending');
+ for(const rpc of endpoints()){
+   const holding=await readBalance(address,rpc);
+   if(holding.status!=='unavailable')return holding;
+ }
+ return noHolding('unavailable');
 }
 export async function walletIdentity(session:Session,force=false):Promise<WalletIdentity>{
   if(!mintConfigured)return {address:session.address,...noHolding('pending'),mintConfigured:false};
