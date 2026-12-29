@@ -84,27 +84,28 @@ function FireworkSky({register,onSound,ambient,sound}:{register:(fn:(item?:Launc
 
 function countdown(d:number){const s=Math.max(0,Math.ceil(d/1000));return [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60]}
 function timeAgo(t:number){const n=Math.max(0,Math.floor((Date.now()-t)/60000));return n===0?'Just now':n<60?`${n}m ago`:n<1440?`${Math.floor(n/60)}h ago`:`${Math.floor(n/1440)}d ago`;}
+const INTRO_BURSTS:PresetId[]=['ponke','dogwifhat','fwog','popcat'];
 function IntroLoader(){
   const ref=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const canvas=ref.current,ctx=canvas?.getContext('2d',{alpha:true});if(!canvas||!ctx)return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w=0,h=0,frame=0,last=0;
-    const start=performance.now(),slot=INTRO_DURATION/PRESETS.length;
+    const start=performance.now(),slot=INTRO_DURATION/INTRO_BURSTS.length;
     const fit=()=>{const r=canvas.getBoundingClientRect();w=r.width;h=r.height;
       const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);
-      if(reduced)drawPortrait(ctx,'solana',w*.5,h*.47,Math.min(w*.79,h*.76),1,true,true);
+      if(reduced)drawPortrait(ctx,INTRO_BURSTS[0],w*.5,h*.47,Math.min(w*.79,h*.76),1,true,true);
     };
     const observer=new ResizeObserver(fit);observer.observe(canvas);fit();
     const paint=(now:number)=>{
       frame=requestAnimationFrame(paint);
       if(!w||!h||now-last<16)return;last=now;
       const elapsed=Math.max(0,now-start);ctx.clearRect(0,0,w,h);
-      const n=Math.min(PRESETS.length-1,Math.floor(elapsed/slot));
-      const t=Math.min(1,(elapsed-n*slot)/slot),size=Math.min(w*.87,h*.87),cy=h*.48,cx=w*.5,p=PRESETS[n];
-      // One centered firework at a time: fast ignition, recognizable particle shape, then fade.
-      const age=t<.18?.15+t/.18*.55:t<.78?.7+(t-.18)/.60*.65:1.35+(t-.78)/.22*2.9;
-      drawPortrait(ctx,p.id,cx,cy,size,age,true,false);
+      const n=Math.min(INTRO_BURSTS.length-1,Math.floor(elapsed/slot));
+      const t=Math.min(1,(elapsed-n*slot)/slot),size=Math.min(w*.87,h*.87),cy=h*.48,cx=w*.5,id=INTRO_BURSTS[n];
+      // One centered firework at a time: gradual ignition, recognizable particle shape, then fade.
+      const age=t<.26?.08+t/.26*.62:t<.73?.7+(t-.26)/.47*.65:1.35+(t-.73)/.27*2.9;
+      drawPortrait(ctx,id,cx,cy,size,age,true,false);
 
     };
     if(!reduced)frame=requestAnimationFrame(paint);
@@ -120,10 +121,50 @@ function IntroLoader(){
     </div>
   </div>
 }
+function IntroFilm({dismiss}:{dismiss:()=>void}){
+  const dialog=useRef<HTMLDialogElement>(null), film=useRef<HTMLVideoElement>(null);
+  const [blocked,setBlocked]=useState(false);
+  const [backup,setBackup]=useState(false);
+  useEffect(()=>{
+    const panel=dialog.current!, video=film.current!;
+    panel.showModal();
+    return ()=>{video.pause();panel.close()};
+  },[]);
+  const startFilm=useCallback(()=>{
+    const video=film.current;
+    if(!video)return;
+    video.muted=false;
+    void video.play().catch(error=>{
+      if(video===film.current && error.name==='NotAllowedError')setBlocked(true);
+    });
+  },[]);
+  useEffect(()=>{startFilm()},[startFilm,backup]);
+  return <dialog ref={dialog} className="sky-film" aria-label="FIREWORKS film"
+    onCancel={dismiss} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
+    <div>
+      <header><BrandMark size={30}/><strong>$FIREWORKS</strong>
+        <button type="button" aria-label="Close video" onClick={dismiss}><Icon name="close" size={22}/></button>
+      </header>
+      <div className="film-frame">
+      <video ref={film} playsInline autoPlay disablePictureInPicture disableRemotePlayback poster="https://fireworkscoin.fun/skyline.jpg"
+        onPlaying={()=>setBlocked(false)}
+        onEnded={dismiss} onError={()=>backup?dismiss():setBackup(true)}
+        src={backup?'https://fireworkscoin.fun/skyline.webm':'https://fireworkscoin.fun/skyline.mp4'} aria-label="Light up the sky with your FIREWORKS"/>
+      {blocked&&<div className="film-gesture" role="button" tabIndex={0} onClick={startFilm}
+        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>Tap anywhere to start</div>}
+      </div>
+    </div>
+  </dialog>
+}
 export default function Home(){
+  const [filmOpen,setFilmOpen]=useState(false);
   const [introActive,setIntroActive]=useState(true);
   useEffect(()=>{
-    const timer=window.setTimeout(()=>setIntroActive(false),INTRO_DURATION);
+    const timer=window.setTimeout(()=>{
+      const params=new URLSearchParams(location.search);
+      setFilmOpen(!params.has('wishId')&&!params.has('wallet'));
+      setIntroActive(false);
+    },INTRO_DURATION);
     return()=>window.clearTimeout(timer)
   },[]);
   const [wish,setWish]=useState(''),[color,setColor]=useState<PresetId>('solana');
@@ -226,7 +267,7 @@ export default function Home(){
   };
   const wishRow=(f:Launch)=>{const preset=presetFor(f.color),amount=formatHoldingAmount(f.balanceAtomic,f.tokenDecimals);return <div className="wish-entry" key={f.id}><button className="wish-row verified-wish-row" onClick={()=>replayWish(f)} aria-label={'Replay '+preset.name+' wish from '+f.walletAddress+', '+amount+' '+TOKEN_LABEL+' at launch: '+f.wish}><span className="wish-symbol" style={{'--wish-color':preset.color} as React.CSSProperties}><WishFirework id={preset.id} seed={f.createdAt%9}/></span><span className="wish-body"><span className="wish-wallet-line"><span className="wish-address" title={f.walletAddress}>{shortWallet(f.walletAddress)}</span><span className="holder-badge-mini" title="Verified holder" aria-label="Verified holder"><Icon name="shield" size={13}/></span><small>{timeAgo(f.createdAt)}</small></span><span className="wish-message">{f.wish}</span><span className="wish-balance" title={'Balance at launch: '+amount+' '+TOKEN_LABEL}><Icon name="burst" size={16}/><span>{amount} <b>{TOKEN_LABEL}</b></span></span></span><span className="wish-play" aria-hidden="true"><Icon name="replay" size={18}/></span></button>{f.likes!==undefined&&heart(f)}</div>};
 
-  return <><main className="app" inert={introActive}>
+  return <><main className="app" inert={introActive||filmOpen}>
     <header className="topbar">
       <a className="wordmark" href="/" aria-label="FIREWORKS home"><BrandMark size={39}/><span><b>$FIREWORKS</b><small>New Year 2027</small></span></a>
       <div className="top-actions">
@@ -266,7 +307,7 @@ export default function Home(){
     <div className="app-layout">
       <section className="sky" aria-label="Interactive fireworks sky" onClick={(event)=>{if(!holder)return;if((event.target as HTMLElement).closest('button,a,input,.countdown-block,.sky-top'))return;const canvas=event.currentTarget.querySelector('canvas');if(!canvas)return;const el=canvas.getBoundingClientRect();if(event.clientY<el.top)return;launcher.current({id:'preview',walletAddress:'',balanceAtomic:'0',tokenDecimals:0,wish:'',color,shape:'portrait',createdAt:Date.now()},(event.clientX-el.left)/el.width,(event.clientY-el.top)/el.height)}}>
         <div className="sky-art"/><div className="sky-atmosphere"/>
-        <FireworkSky register={register} onSound={playSound} ambient={ambient&&!introActive} sound={sound}/>
+        <FireworkSky register={register} onSound={playSound} ambient={ambient&&!introActive&&!filmOpen} sound={sound}/>
         <div className="sky-mask"/>
         <div className="sky-top"><div className="live-tag"><span className={connected?'live-dot':'offline-dot'}/>{connected?'Live sky':'Connecting…'}</div><div className="sky-actions"><span className="launch-total" aria-label={total===null?'Loading total launches':total.toLocaleString()+' total launches'}><Icon name="burst" size={19}/><b>{total===null?'…':total.toLocaleString()}</b></span></div></div>
         <div className="countdown-block"><h1>{afterNewYear?'Happy New Year!':<>2027 <span>starts in</span></>}</h1><div className="countdown">{numbers.map((n,i)=><div className="timecell" key={i}><strong>{now?String(n).padStart(2,'0'):'··'}</strong><span>{['DAYS','HRS','MIN','SEC'][i]}</span></div>)}</div><div className="local-time"><Icon name="clock" size={13}/> January 1 · 00:00 UTC</div></div>
@@ -304,5 +345,5 @@ export default function Home(){
       <div><button autoFocus onClick={()=>replaceDialog.current?.close()}>Cancel</button><button disabled={busy||!prior||afterNewYear} onClick={()=>{if(!prior)return;replaceDialog.current?.close();void sendWish(prior.id)}}>Replace wish</button></div>
     </dialog>
     {walletOpen&&<WalletDialog controller={walletControl} onClose={()=>setWalletOpen(false)} renderWish={wishRow}/>}
-  </main>{introActive&&<IntroLoader/>}</>
+  </main>{introActive&&<IntroLoader/>}{filmOpen&&<IntroFilm dismiss={()=>setFilmOpen(false)}/>}</>
 }

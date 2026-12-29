@@ -1,6 +1,6 @@
 # Table of contents
 
-* [FIREWORKS](README.md)
+* [Fireworks](README.md)
 
 ## The shared sky
 

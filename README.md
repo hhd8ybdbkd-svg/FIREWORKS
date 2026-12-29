@@ -8,7 +8,7 @@
 
 When the countdown ends, the 25 most-liked wishes will share the creator fees.
 
-[Open the sky](https://fireworkscoin.fun) · [Documentation](docs/README.md) · [Follow on X](https://x.com/fireworksmeme)
+[Open the sky](https://fireworkscoin.fun) · [GitBook](https://docs.fireworkscoin.fun/) · [Watch the film](https://fireworkscoin.fun/skyline.mp4) · [Follow on X](https://x.com/fireworksmeme)
 
 FIREWORKS is a shared New Year 2027 celebration on Solana. Watch the countdown to midnight UTC, choose a particle formation and send a wish. Anyone can watch and replay fireworks.
 

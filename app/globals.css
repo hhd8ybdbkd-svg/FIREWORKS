@@ -805,3 +805,20 @@ html:has(.intro-screen){overflow:hidden}
 .replace-dialog div{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-top:20px}
 .replace-dialog button{font-weight:650;font-size:14px;min-height:48px;color:white;border:1px solid #484154;border-radius:14px;background:#1f1b2b}
 .replace-dialog button:last-child{background:linear-gradient(115deg,#672fc4,#392963,#066451) padding-box,var(--metal-rim-active) border-box;border-color:transparent}
+
+html:has(.sky-film[open]){overflow:hidden}
+.sky-film{position:fixed;inset:0;margin:auto;padding:1px;width:min(940px,94vw,calc((94dvh - 64px)*16/9));max-width:96vw;max-height:96dvh;background:linear-gradient(125deg,#a775ec,#333248 49%,#21af90);border:0;border-radius:20px;box-shadow:0 20px 85px #000b;color:white;overflow:hidden}
+.sky-film::backdrop{background:#04040dd9;backdrop-filter:blur(10px)}
+.sky-film>div{background:#0e0d19;border-radius:19px;overflow:hidden}
+.sky-film header{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:linear-gradient(110deg,#231637,#10101d 58%,#102426)}
+.sky-film strong{font-size:clamp(12px,3.8vw,17px);letter-spacing:-.03em}
+.sky-film button{height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;background:#ffffff09;color:#fff;border:1px solid #ffffff20;font-size:13px;font-weight:600}
+.sky-film button:first-of-type{margin-left:auto;padding:0 10px}
+.sky-film button:hover{background:#ffffff18}
+.sky-film video{display:block;width:100%;aspect-ratio:16/9;background:#04040a}
+@media(max-width:365px),(max-height:340px){.sky-film header{gap:4px;padding:6px}.sky-film header strong{display:none}}
+@media(prefers-reduced-motion:no-preference){.sky-film[open]{animation:film-enter .32s ease-out}@keyframes film-enter{from{opacity:0;transform:translateY(9px) scale(.98)}}}
+.film-frame{position:relative}
+.film-frame video{pointer-events:none}
+.film-gesture{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:7%;cursor:pointer;color:white;background:linear-gradient(transparent 45%,#03020cd9);font-size:clamp(14px,2vw,18px);font-weight:600;text-shadow:0 2px 6px black}
+.film-gesture:focus-visible{outline:2px solid #65ffcc;outline-offset:-4px}
