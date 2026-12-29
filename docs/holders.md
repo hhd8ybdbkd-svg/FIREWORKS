@@ -1,22 +1,18 @@
 # How holder verification works
 
-**Access CA**
+**CA**
 
 `6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
 
-This Solana mint unlocks wishes before the $FIREWORKS launch. It is separate from the official token. Wishes, likes and rankings reset at launch.
-
 ![Match mint → Add balances → Verify](.gitbook/assets/holders.gif)
 
-One wallet can hold the same token in several accounts. FIREWORKS adds only balances for the access mint and checks the total before every launch.
+One wallet can hold the same token in several accounts. FIREWORKS adds only balances for the $FIREWORKS mint and checks the total before every launch.
 
-**Any positive balance of the access token on Solana qualifies.** Launching a wish does not spend, transfer or burn tokens. There is no launch transaction or network fee.
+**Any positive balance of $FIREWORKS on Solana qualifies.** Launching a wish does not spend, transfer or burn tokens. There is no launch transaction or network fee.
 
 ## Identify the token
 
-The **Access CA** bar inside **Menu** on [fireworkscoin.fun](https://fireworkscoin.fun) shows the access mint address when configured. Use **Copy** and compare the entire address. Different tokens can share a name and ticker.
-
-While the bar says **Not announced**, no token can unlock launches.
+The **CA** bar inside **Menu** on [fireworkscoin.fun](https://fireworkscoin.fun) shows the $FIREWORKS mint address when configured. Use **Copy** and compare the entire address. Different tokens can share a name and ticker.
 
 ## What gets checked
 

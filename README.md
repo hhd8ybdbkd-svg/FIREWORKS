@@ -1,10 +1,8 @@
 # FIREWORKS
 
-**Access CA**
+**CA**
 
 `6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
-
-This Solana mint unlocks wishes before the $FIREWORKS launch. It is separate from the official token. Wishes, likes and rankings reset at launch.
 
 **Light up the sky with your $FIREWORKS and make a New Year’s wish!**
 
@@ -28,7 +26,6 @@ Use Node.js 24 and npm. This standalone edition uses React, Vite, Cloudflare Wor
 
 ```sh
 npm install
-npm test
 npm run db:local
 npm run dev
 ```
@@ -37,7 +34,7 @@ Open the local URL printed by Wrangler. Restart the dev command after editing th
 
 ## Configuration
 
-- The current mint and round are configured in `lib/fireworks-config.ts`.
+- The Solana mint and voting deadline are configured in `lib/fireworks-config.ts`.
 - For hosting, create a D1 database, replace the placeholder ID in `wrangler.toml`, and apply migrations to your own database. Use HTTPS for mobile wallet handoffs.
 - Optionally set `SOLANA_RPC_URL` as a Worker secret. The default is the public Solana mainnet endpoint. Keep provider credentials out of the frontend and Git.
 - The repository contains schema migrations only. It has no production wishes, sessions or deployment credentials.

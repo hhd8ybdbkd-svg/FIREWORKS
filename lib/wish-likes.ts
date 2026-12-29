@@ -1,9 +1,9 @@
 import {env} from 'cloudflare:workers';
 import {getWalletSession} from './wallet-auth';
-import {EARLY_ACCESS,VOTING_END} from './fireworks-config';
+import {VOTING_END} from './fireworks-config';
 
-// Reserve a non-UUID prefix for early wishes. Likes belong to their wish.
-const publicWish = (EARLY_ACCESS ? "w.id LIKE 'open%' AND " : "w.id NOT LIKE 'open%' AND ") + 'w.holder=1 AND w.wallet_address IS NOT NULL AND w.balance_atomic IS NOT NULL AND w.token_decimals IS NOT NULL';
+// Keep prior rounds out of the launch leaderboard.
+const publicWish = "w.id NOT LIKE 'open%' AND " + 'w.holder=1 AND w.wallet_address IS NOT NULL AND w.balance_atomic IS NOT NULL AND w.token_decimals IS NOT NULL';
 const fields = `w.id,w.wish,w.color,w.shape,w.created_at AS createdAt,w.wallet_address AS walletAddress,
   w.balance_atomic AS balanceAtomic,w.token_decimals AS tokenDecimals,1 AS holder,
   EXISTS(SELECT 1 FROM wish_likes WHERE wish_id=w.id AND voter=?) AS liked`;

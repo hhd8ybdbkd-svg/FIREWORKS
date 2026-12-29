@@ -4,9 +4,9 @@
 
 Start with the site address, then confirm the account in your wallet. Refresh the balance before retrying so you can tell a connection issue from a missing balance.
 
-## The CA says “Not announced”
+## Where is the CA?
 
-The official mint has not been configured. Watching and replaying still work. Connecting another wallet won’t unlock sending.
+Open **Menu → CA** and tap **Copy**. Match the entire address with the mint in your wallet.
 
 ## My wallet opens but the site still says “Connect wallet”
 

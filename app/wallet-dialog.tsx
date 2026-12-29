@@ -1,5 +1,5 @@
 'use client';
-import {TOKEN_LABEL,EARLY_ACCESS} from '../lib/fireworks-config';
+import {TOKEN_LABEL} from '../lib/fireworks-config';
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import {formatHoldingAmount} from '../lib/wallet-crypto';
@@ -38,7 +38,6 @@ export function WalletDialog({controller,onClose,renderWish}:{controller:WalletC
     <div className="wallet-history">{history.map(renderWish)}</div></>}
     <button className="wallet-disconnect" onClick={disconnect} disabled={!!busy}><Icon name="logout" size={18}/> Disconnect</button>
   </>}
-  {EARLY_ACCESS&&<small className="fw-mint-note">The current mint is separate from $FIREWORKS.</small>}
   {busy&&(!wallet||busy.includes("Disconnect"))&&<div className="wallet-feedback" role="status"><span className="wallet-spinner"/>{busy}</div>}
   {error&&<div className="wallet-error" role="alert">{error}</div>}
  </section></div>

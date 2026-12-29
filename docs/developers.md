@@ -16,7 +16,6 @@ Use Node.js 24 and npm.
 git clone https://github.com/hhd8ybdbkd-svg/FIREWORKS.git
 cd FIREWORKS
 npm install
-npm test
 npm run db:local
 npm run dev
 ```

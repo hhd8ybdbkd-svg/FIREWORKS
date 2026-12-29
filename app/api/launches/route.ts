@@ -1,5 +1,5 @@
 import {env} from 'cloudflare:workers';
-import {EARLY_ACCESS,TOKEN_LABEL,VOTING_END} from '../../../lib/fireworks-config';
+import {TOKEN_LABEL,VOTING_END} from '../../../lib/fireworks-config';
 import { getDb } from '../../../db';
 import { launches } from '../../../db/schema';
 import { eq, and, gt } from 'drizzle-orm';
@@ -23,7 +23,7 @@ export async function POST(request:Request) {
     const db=getDb(), now=Date.now(),session=await getWalletSession(request);
     if(!session) return Response.json({error:'Connect your Solana wallet to launch a wish.'},{status:401});
     const sql=env.DB!;
-    const round=EARLY_ACCESS?"id LIKE 'open%'":"id NOT LIKE 'open%'";
+    const round="id NOT LIKE 'open%'";
     const scope="wallet_address=? AND holder=1 AND balance_atomic IS NOT NULL AND token_decimals IS NOT NULL AND "+round;
     const latest='SELECT id FROM launches WHERE '+scope+' ORDER BY created_at DESC,id DESC LIMIT 1';
     const conflict=async()=>{
@@ -45,7 +45,7 @@ export async function POST(request:Request) {
       if(identity?.status==='unavailable')return Response.json({error:'Holder verification is temporarily unavailable. Please try again.'},{status:503});
       return Response.json({error:identity?.status==='pending'?'Wishes unlock once the official $FIREWORKS token is announced.':'Only verified '+TOKEN_LABEL+' holders can launch wishes.'},{status:403});
     }
-    const item={id:EARLY_ACCESS?'open'+crypto.randomUUID().slice(4):crypto.randomUUID(),walletAddress:session.address,balanceAtomic:identity.balanceAtomic,tokenDecimals:identity.tokenDecimals,wish,color,shape,createdAt:now,holder};
+    const item={id:crypto.randomUUID(),walletAddress:session.address,balanceAtomic:identity.balanceAtomic,tokenDecimals:identity.tokenDecimals,wish,color,shape,createdAt:now,holder};
     // Compare the confirmed ID inside the write transaction. A concurrent change
     // makes the insert and both dependent deletes no-ops.
     const add=sql.prepare(`INSERT INTO launches(id,name,wish,color,shape,client,wallet_address,balance_atomic,token_decimals,holder,created_at)

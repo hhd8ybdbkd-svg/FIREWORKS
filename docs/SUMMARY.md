@@ -10,6 +10,8 @@
 
 ## Wallet and token
 
+* [Token](token.md)
+
 * [Connect your wallet](wallet.md)
 * [How holder verification works](holders.md)
 * [Troubleshooting](help.md)
