@@ -130,6 +130,8 @@ class FilmBoundary extends Component<{children:ReactNode;dismiss:()=>void}>{
 function IntroFilm({dismiss}:{dismiss:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null), film=useRef<HTMLVideoElement>(null);
   const [playing,setPlaying]=useState(false);
+  const [silent,setSilent]=useState(false);
+  const [blocked,setBlocked]=useState(false);
   const [source,setSource]=useState<'mp4'|'download'|'webm'|'failed'>('mp4');
   const [waiting,setWaiting]=useState(false);
   const appleTouch=typeof navigator!=='undefined'&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
@@ -138,7 +140,8 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
     const video=film.current;
     if(!video||!video.getAttribute('src'))return;
     video.muted=false;
-    void video.play().catch(()=>{if(video===film.current&&video.paused)setPlaying(false)});
+    setSilent(false);
+    void video.play().catch(()=>{if(video===film.current&&video.paused)setBlocked(true)});
   },[]);
   useEffect(()=>{
     const panel=dialog.current!,video=film.current!;
@@ -155,8 +158,18 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
     const load=(src:string)=>{
       v.src=src;
       v.load();
-      if(!appleTouch)startFilm();
-      timer=window.setTimeout(()=>{if(!v.currentTime&&v.readyState<2&&(!appleTouch||!v.paused))next()},10000);
+      setBlocked(false);
+      setSilent(false);
+      v.muted=false;
+      void v.play().catch(async error=>{
+        if(controller.signal.aborted||error.name==='AbortError'||v.error)return;
+        // Browsers may require a gesture for audio but allow inline muted playback.
+        v.muted=true;
+        setSilent(true);
+        try{await v.play()}
+        catch{if(!controller.signal.aborted&&v.paused)setBlocked(true)}
+      });
+      timer=window.setTimeout(()=>{if(!v.currentTime&&v.readyState<2)next()},10000);
     };
     setPlaying(false);
     setWaiting(source==='download');
@@ -176,7 +189,7 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
       }).catch(()=>{if(film.current===v)setSource(s=>s==='download'?'webm':s)});
     }else load(source==='mp4'?mp4:'https://fireworkscoin.fun/skyline.webm');
     return ()=>{controller.abort();window.clearTimeout(timer);if(url)URL.revokeObjectURL(url)};
-  },[source,startFilm,appleTouch,mp4]);
+  },[source,mp4]);
   return <dialog ref={dialog} className="sky-film" aria-label="FIREWORKS film"
     onCancel={dismiss} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
     <div>
@@ -184,15 +197,17 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
         <button type="button" aria-label="Close video" onClick={dismiss}><Icon name="close" size={22}/></button>
       </header>
       <div className="film-frame">
-        <video ref={film} playsInline preload="auto" disablePictureInPicture disableRemotePlayback poster="https://fireworkscoin.fun/solana-fireworks-2027.jpg"
-          onPlaying={()=>setPlaying(true)} onTimeUpdate={e=>{const v=e.currentTarget;if(v.currentTime>0&&!v.paused)setPlaying(true)}}
-          onPause={()=>setPlaying(false)} onEnded={dismiss}
+        <video ref={film} autoPlay playsInline preload="auto" disablePictureInPicture disableRemotePlayback poster="https://fireworkscoin.fun/solana-fireworks-2027.jpg"
+          onPlaying={()=>{setPlaying(true);setBlocked(false)}} onTimeUpdate={e=>{const v=e.currentTarget;if(v.currentTime>0&&!v.paused)setPlaying(true)}}
+          onPause={e=>{setPlaying(false);if(e.currentTarget.currentTime>0)setBlocked(true)}} onEnded={dismiss}
           onError={e=>{if(e.currentTarget.error)setSource(s=>s==='mp4'?'download':s==='download'?'webm':'failed')}}
           aria-label="Light up the sky with your FIREWORKS"/>
+        {playing&&silent&&<div className="film-sound" role="button" tabIndex={0} onClick={startFilm}
+          onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>Tap for sound</div>}
         {!playing&&(source==='failed'?<a className="film-gesture" href={mp4}>Open the film ↗</a>:
           <div className="film-gesture" role="button" tabIndex={0} onClick={startFilm}
             onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>
-            {waiting?'Loading film…':'Tap to watch with sound'}
+            {waiting?'Loading film…':blocked?'Tap to watch with sound':''}
           </div>)}
       </div>
     </div>
