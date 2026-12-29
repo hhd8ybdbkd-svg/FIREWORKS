@@ -130,7 +130,6 @@ class FilmBoundary extends Component<{children:ReactNode;dismiss:()=>void}>{
 function IntroFilm({dismiss}:{dismiss:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null), film=useRef<HTMLVideoElement>(null);
   const [playing,setPlaying]=useState(false);
-  const [silent,setSilent]=useState(false);
   const [blocked,setBlocked]=useState(false);
   const [source,setSource]=useState<'mp4'|'download'|'webm'|'failed'>('mp4');
   const [waiting,setWaiting]=useState(false);
@@ -140,7 +139,6 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
     const video=film.current;
     if(!video||!video.getAttribute('src'))return;
     video.muted=false;
-    setSilent(false);
     void video.play().catch(()=>{if(video===film.current&&video.paused)setBlocked(true)});
   },[]);
   useEffect(()=>{
@@ -156,18 +154,13 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
     let url='',timer=0;
     const next=()=>setSource(source==='mp4'?'download':source==='download'?'webm':'failed');
     const load=(src:string)=>{
+      v.defaultMuted=false;
+      v.muted=false;
+      setBlocked(false);
       v.src=src;
       v.load();
-      setBlocked(false);
-      setSilent(false);
-      v.muted=false;
-      void v.play().catch(async error=>{
-        if(controller.signal.aborted||error.name==='AbortError'||v.error)return;
-        // Browsers may require a gesture for audio but allow inline muted playback.
-        v.muted=true;
-        setSilent(true);
-        try{await v.play()}
-        catch{if(!controller.signal.aborted&&v.paused)setBlocked(true)}
+      void v.play().catch(()=>{
+        if(!controller.signal.aborted&&v.paused&&!v.error)setBlocked(true);
       });
       timer=window.setTimeout(()=>{if(!v.currentTime&&v.readyState<2)next()},10000);
     };
@@ -202,8 +195,6 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
           onPause={e=>{setPlaying(false);if(e.currentTarget.currentTime>0)setBlocked(true)}} onEnded={dismiss}
           onError={e=>{if(e.currentTarget.error)setSource(s=>s==='mp4'?'download':s==='download'?'webm':'failed')}}
           aria-label="Light up the sky with your FIREWORKS"/>
-        {playing&&silent&&<div className="film-sound" role="button" tabIndex={0} onClick={startFilm}
-          onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>Tap for sound</div>}
         {!playing&&(source==='failed'?<a className="film-gesture" href={mp4}>Open the film ↗</a>:
           <div className="film-gesture" role="button" tabIndex={0} onClick={startFilm}
             onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>
