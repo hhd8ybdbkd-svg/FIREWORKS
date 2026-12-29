@@ -10,7 +10,9 @@ Start with the site address, then confirm the account in your wallet. Refresh th
 
 ## Where is the CA?
 
-The official mint will be published on [FIREWORKS](https://fireworkscoin.fun) at launch.
+**$FIREWORKS CA on Solana**
+
+`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
 
 ## My wallet opens but the site still says “Connect wallet”
 

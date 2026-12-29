@@ -1,5 +1,9 @@
 # FIREWORKS
 
+**$FIREWORKS CA on Solana**
+
+`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+
 **Light up the sky with your $FIREWORKS and make a New Year’s wish!**
 
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.

@@ -12,7 +12,9 @@ One wallet can hold the same token in several accounts. FIREWORKS adds only bala
 
 ## Identify the token
 
-Holder verification is paused until the official mint is published.
+**$FIREWORKS CA on Solana**
+
+`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
 
 ## What gets checked
 

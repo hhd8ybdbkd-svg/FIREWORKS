@@ -1,5 +1,9 @@
 # 🎆 Inside FIREWORKS
 
+**$FIREWORKS CA on Solana**
+
+`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+
 {% hint style="success" %}
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
 {% endhint %}
@@ -24,7 +28,7 @@ npm run db:local
 npm run dev
 ```
 
-Open the local address printed by Wrangler. A fresh database has no wishes. With the mint blank, the wallet endpoint reports `mintConfigured: false` and posting stays locked.
+Open the local address printed by Wrangler. A fresh database has no wishes. If you clear the configured mint, the wallet endpoint reports `mintConfigured: false` and posting stays locked.
 
 ## Follow a launch
 

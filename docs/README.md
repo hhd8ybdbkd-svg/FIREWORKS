@@ -5,6 +5,10 @@ coverY: 0
 
 # 🎆 Fireworks
 
+**$FIREWORKS CA on Solana**
+
+`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+
 **Make a wish. Light up the sky with $FIREWORKS.**
 
 {% hint style="success" %}
