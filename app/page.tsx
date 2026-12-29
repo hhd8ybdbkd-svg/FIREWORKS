@@ -1,5 +1,5 @@
 'use client';
-import { useState,useEffect,useRef,useCallback } from 'react';
+import { Component,type ReactNode,useState,useEffect,useRef,useCallback } from 'react';
 import { Icon, BrandMark } from './icons';
 import {PRESETS,presetFor,type PresetId,type Preset} from './firework-presets';
 import {drawPortrait,drawRocket,BURST_LIFE} from './portrait-fireworks';
@@ -121,24 +121,62 @@ function IntroLoader(){
     </div>
   </div>
 }
+class FilmBoundary extends Component<{children:ReactNode;dismiss:()=>void}>{
+  state={failed:false};
+  static getDerivedStateFromError(){return {failed:true}}
+  componentDidCatch(){this.props.dismiss()}
+  render(){return this.state.failed?null:this.props.children}
+}
 function IntroFilm({dismiss}:{dismiss:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null), film=useRef<HTMLVideoElement>(null);
-  const [blocked,setBlocked]=useState(false);
-  const [backup,setBackup]=useState(false);
-  useEffect(()=>{
-    const panel=dialog.current!, video=film.current!;
-    panel.showModal();
-    return ()=>{video.pause();panel.close()};
-  },[]);
+  const [playing,setPlaying]=useState(false);
+  const [source,setSource]=useState<'mp4'|'download'|'webm'|'failed'>('mp4');
+  const [waiting,setWaiting]=useState(false);
+  const appleTouch=typeof navigator!=='undefined'&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+  const mp4=appleTouch?'https://fireworkscoin.fun/skyline-mobile.mp4':'https://fireworkscoin.fun/skyline.mp4';
   const startFilm=useCallback(()=>{
     const video=film.current;
-    if(!video)return;
+    if(!video||!video.getAttribute('src'))return;
     video.muted=false;
-    void video.play().catch(error=>{
-      if(video===film.current && error.name==='NotAllowedError')setBlocked(true);
-    });
+    void video.play().catch(()=>{if(video===film.current&&video.paused)setPlaying(false)});
   },[]);
-  useEffect(()=>{startFilm()},[startFilm,backup]);
+  useEffect(()=>{
+    const panel=dialog.current!,video=film.current!;
+    if(typeof panel.showModal==='function')panel.showModal();
+    else panel.setAttribute('open','');
+    return ()=>{video.pause();panel.close?.()};
+  },[]);
+  useEffect(()=>{
+    const v=film.current!;
+    if(source==='failed')return;
+    const controller=new AbortController();
+    let url='',timer=0;
+    const next=()=>setSource(source==='mp4'?'download':source==='download'?'webm':'failed');
+    const load=(src:string)=>{
+      v.src=src;
+      v.load();
+      if(!appleTouch)startFilm();
+      timer=window.setTimeout(()=>{if(!v.currentTime&&v.readyState<2&&(!appleTouch||!v.paused))next()},10000);
+    };
+    setPlaying(false);
+    setWaiting(source==='download');
+    if(source==='download'){
+      // A local blob also works when a proxy ignores Safari's byte range requests.
+      v.removeAttribute('src');
+      timer=window.setTimeout(()=>controller.abort(),30000);
+      void fetch(mp4,{signal:controller.signal}).then(response=>{
+        if(!response.ok)throw Error();
+        return response.blob();
+      }).then(blob=>{
+        if(controller.signal.aborted)return;
+        window.clearTimeout(timer);
+        url=URL.createObjectURL(blob.slice(0,blob.size,'video/mp4'));
+        setWaiting(false);
+        load(url);
+      }).catch(()=>{if(film.current===v)setSource(s=>s==='download'?'webm':s)});
+    }else load(source==='mp4'?mp4:'https://fireworkscoin.fun/skyline.webm');
+    return ()=>{controller.abort();window.clearTimeout(timer);if(url)URL.revokeObjectURL(url)};
+  },[source,startFilm,appleTouch,mp4]);
   return <dialog ref={dialog} className="sky-film" aria-label="FIREWORKS film"
     onCancel={dismiss} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
     <div>
@@ -146,12 +184,16 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
         <button type="button" aria-label="Close video" onClick={dismiss}><Icon name="close" size={22}/></button>
       </header>
       <div className="film-frame">
-      <video ref={film} playsInline autoPlay disablePictureInPicture disableRemotePlayback poster="https://fireworkscoin.fun/skyline.jpg"
-        onPlaying={()=>setBlocked(false)}
-        onEnded={dismiss} onError={()=>backup?dismiss():setBackup(true)}
-        src={backup?'https://fireworkscoin.fun/skyline.webm':'https://fireworkscoin.fun/skyline.mp4'} aria-label="Light up the sky with your FIREWORKS"/>
-      {blocked&&<div className="film-gesture" role="button" tabIndex={0} onClick={startFilm}
-        onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>Tap anywhere to start</div>}
+        <video ref={film} playsInline preload="auto" disablePictureInPicture disableRemotePlayback poster="https://fireworkscoin.fun/solana-fireworks-2027.jpg"
+          onPlaying={()=>setPlaying(true)} onTimeUpdate={e=>{const v=e.currentTarget;if(v.currentTime>0&&!v.paused)setPlaying(true)}}
+          onPause={()=>setPlaying(false)} onEnded={dismiss}
+          onError={e=>{if(e.currentTarget.error)setSource(s=>s==='mp4'?'download':s==='download'?'webm':'failed')}}
+          aria-label="Light up the sky with your FIREWORKS"/>
+        {!playing&&(source==='failed'?<a className="film-gesture" href={mp4}>Open the film ↗</a>:
+          <div className="film-gesture" role="button" tabIndex={0} onClick={startFilm}
+            onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>
+            {waiting?'Loading film…':'Tap to watch with sound'}
+          </div>)}
       </div>
     </div>
   </dialog>
@@ -345,5 +387,5 @@ export default function Home(){
       <div><button autoFocus onClick={()=>replaceDialog.current?.close()}>Cancel</button><button disabled={busy||!prior||afterNewYear} onClick={()=>{if(!prior)return;replaceDialog.current?.close();void sendWish(prior.id)}}>Replace wish</button></div>
     </dialog>
     {walletOpen&&<WalletDialog controller={walletControl} onClose={()=>setWalletOpen(false)} renderWish={wishRow}/>}
-  </main>{introActive&&<IntroLoader/>}{filmOpen&&<IntroFilm dismiss={()=>setFilmOpen(false)}/>}</>
+  </main>{introActive&&<IntroLoader/>}{filmOpen&&<FilmBoundary dismiss={()=>setFilmOpen(false)}><IntroFilm dismiss={()=>setFilmOpen(false)}/></FilmBoundary>}</>
 }
