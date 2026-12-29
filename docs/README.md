@@ -1,5 +1,11 @@
 # FIREWORKS
 
+**Access CA**
+
+`6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
+
+This Solana mint unlocks wishes before the $FIREWORKS launch. It is separate from the official token. Wishes, likes and rankings reset at launch.
+
 ![The FIREWORKS emblem and colorful particle bursts over the waterfront](.gitbook/assets/fireworks-social-2027.jpg)
 
 **Light up the sky with your $FIREWORKS and make a New Year’s wish!**
@@ -20,7 +26,7 @@ The number beside **Live sky** counts verified launches across the community.
 
 **Here to watch?** Open [Live wishes](replay.md) and tap any wish to replay it. Anyone can watch without a wallet.
 
-**Ready to send one?** Launches are reserved for [verified $FIREWORKS holders](holders.md). Open **Menu** and check the **CA** bar first. While it reads **Not announced**, sending is locked.
+**Ready to send one?** Check your [access token balance](holders.md) and open **Menu** to copy the address.
 
 ## Start here
 

@@ -1,4 +1,5 @@
-import {and,eq,gt,lt,isNotNull} from 'drizzle-orm';
+import {EARLY_ACCESS} from '../../../lib/fireworks-config';
+import {like,notLike,and,eq,gt,lt,isNotNull} from 'drizzle-orm';
 import {getDb} from '../../../db';
 import {launches,walletChallenges,walletSessions} from '../../../db/schema';
 import {CHALLENGE_AGE,CHALLENGE_COOKIE,SESSION_AGE,SESSION_COOKIE,cookieHeader,cookieValue,getWalletSession,privateJson,publicIdentity,sameSiteMutation,walletIdentity} from '../../../lib/wallet-auth';
@@ -11,7 +12,7 @@ export async function GET(req:Request){
    const session=await getWalletSession(req);
    if(!session)return privateJson({...publicIdentity(),history:[]});
    const wallet=await walletIdentity(session);
-   const history=await getDb().select(historyFields).from(launches).where(and(eq(launches.walletAddress,session.address),eq(launches.holder,true),isNotNull(launches.balanceAtomic),isNotNull(launches.tokenDecimals))).orderBy(desc(launches.createdAt)).limit(60);
+   const history=await getDb().select(historyFields).from(launches).where(and((EARLY_ACCESS?like:notLike)(launches.id,"open%"),eq(launches.walletAddress,session.address),eq(launches.holder,true),isNotNull(launches.balanceAtomic),isNotNull(launches.tokenDecimals))).orderBy(desc(launches.createdAt)).limit(60);
    return privateJson({wallet,history,mintConfigured:wallet.mintConfigured});
  }catch{return privateJson({error:'Wallet service is temporarily unavailable.'},503)}
 }
@@ -61,7 +62,7 @@ export async function POST(req:Request){
      const session={tokenHash,address:challenge.address,expiresAt:Date.now()+SESSION_AGE*1000,checkedMint:'',holderStatus:'pending',checkedAt:0,balanceAtomic:null,tokenDecimals:null};
      await db.insert(walletSessions).values(session);
      const wallet=await walletIdentity(session);
-     const history=await db.select(historyFields).from(launches).where(and(eq(launches.walletAddress,session.address),eq(launches.holder,true),isNotNull(launches.balanceAtomic),isNotNull(launches.tokenDecimals))).orderBy(desc(launches.createdAt)).limit(60);
+     const history=await db.select(historyFields).from(launches).where(and((EARLY_ACCESS?like:notLike)(launches.id,"open%"),eq(launches.walletAddress,session.address),eq(launches.holder,true),isNotNull(launches.balanceAtomic),isNotNull(launches.tokenDecimals))).orderBy(desc(launches.createdAt)).limit(60);
      return privateJson({wallet,history,mintConfigured:wallet.mintConfigured},200,[cookieHeader(req,SESSION_COOKIE,token,SESSION_AGE),cookieHeader(req,CHALLENGE_COOKIE,'',0)]);
    }
    return privateJson({error:'Invalid wallet action.'},400);

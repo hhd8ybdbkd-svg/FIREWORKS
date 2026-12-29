@@ -1,12 +1,18 @@
 # FIREWORKS
 
+**Access CA**
+
+`6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
+
+This Solana mint unlocks wishes before the $FIREWORKS launch. It is separate from the official token. Wishes, likes and rankings reset at launch.
+
 **Light up the sky with your $FIREWORKS and make a New Year’s wish!**
 
 When the countdown ends, the 25 most-liked wishes will share the creator fees.
 
 [Open the sky](https://fireworkscoin.fun) · [Documentation](docs/README.md) · [Follow on X](https://x.com/fireworksmeme)
 
-FIREWORKS is a shared New Year 2027 celebration on Solana. Watch the countdown to local midnight, choose a particle formation and send a wish. Anyone can watch and replay fireworks.
+FIREWORKS is a shared New Year 2027 celebration on Solana. Watch the countdown to midnight UTC, choose a particle formation and send a wish. Anyone can watch and replay fireworks.
 
 ## How holder access works
 
@@ -31,7 +37,7 @@ Open the local URL printed by Wrangler. Restart the dev command after editing th
 
 ## Configuration
 
-- The mint in `lib/fireworks-config.ts` is intentionally blank pending the official address. Configure the mint and your own origins before enabling launches.
+- The current mint and round are configured in `lib/fireworks-config.ts`.
 - For hosting, create a D1 database, replace the placeholder ID in `wrangler.toml`, and apply migrations to your own database. Use HTTPS for mobile wallet handoffs.
 - Optionally set `SOLANA_RPC_URL` as a Worker secret. The default is the public Solana mainnet endpoint. Keep provider credentials out of the frontend and Git.
 - The repository contains schema migrations only. It has no production wishes, sessions or deployment credentials.

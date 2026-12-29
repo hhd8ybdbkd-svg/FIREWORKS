@@ -1,3 +1,4 @@
+import {EARLY_ACCESS,TOKEN_LABEL} from '../../../lib/fireworks-config';
 import { getDb } from '../../../db';
 import { launches } from '../../../db/schema';
 import { eq, and, gt, or } from 'drizzle-orm';
@@ -27,9 +28,9 @@ export async function POST(request:Request) {
     const holder=identity.status==='holder'&&identity.balanceAtomic!==null&&identity.tokenDecimals!==null;
     if(!holder){
       if(identity?.status==='unavailable')return Response.json({error:'Holder verification is temporarily unavailable. Please try again.'},{status:503});
-      return Response.json({error:identity?.status==='pending'?'Wishes unlock once the official $FIREWORKS token is announced.':'Only verified $FIREWORKS holders can launch wishes.'},{status:403});
+      return Response.json({error:identity?.status==='pending'?'Wishes unlock once the official $FIREWORKS token is announced.':'Only verified '+TOKEN_LABEL+' holders can launch wishes.'},{status:403});
     }
-    const item={id:crypto.randomUUID(),walletAddress:session.address,balanceAtomic:identity.balanceAtomic,tokenDecimals:identity.tokenDecimals,wish,color,shape,createdAt:now,holder};
+    const item={id:EARLY_ACCESS?'open'+crypto.randomUUID().slice(4):crypto.randomUUID(),walletAddress:session.address,balanceAtomic:identity.balanceAtomic,tokenDecimals:identity.tokenDecimals,wish,color,shape,createdAt:now,holder};
     await db.insert(launches).values({...item,client,name:session.address});
     return Response.json(item,{status:201});
   } catch {
