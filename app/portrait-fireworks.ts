@@ -1,9 +1,10 @@
+import portraitClouds from './portrait-clouds.json';
 import pointsData from './firework-points.json';
 import ansemContour from './ansem-contour.json';
 import {presetFor,type PresetId} from './firework-presets';
 type Cloud={palette:string[];points:number[]};
 type Spark={x:number;y:number;color:string;edge:boolean;phase:number;dx:number;dy:number;lag:number;travel:number;life:number;brightness:number;size:number;level:number};
-const clouds=pointsData as Record<PresetId,Cloud>;
+const clouds={...pointsData,...portraitClouds} as Record<PresetId,Cloud>;
 const cache=new Map<string,Spark[]>();
 const rng=(seed:number)=>()=>((seed=(Math.imul(seed,1664525)+1013904223)|0)>>>0)/4294967296;
 export const BURST_LIFE=4.25;
@@ -15,7 +16,7 @@ function getSparks(id:PresetId,mini:boolean){
  const count=points.length/4,photo=id==='dogwifhat';
  // Keep feature boundaries deliberately denser; interiors are open clusters of
  // sparks, not solid digital ink. Use a smaller photometric cloud for WIF.
- const target=photo?(mini?2200:3250):id==='solana'?(mini?880:1100):(mini?1320:1680);
+ const target=id in portraitClouds?(mini?2020:2460):photo?(mini?2200:3250):id==='solana'?(mini?880:1100):(mini?1320:1680);
  const step=Math.min(1,target/count);
  const levels=palette.map(luminance);
  const brightPalette=palette.map((color,i)=>{
