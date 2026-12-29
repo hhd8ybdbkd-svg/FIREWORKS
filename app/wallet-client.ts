@@ -154,7 +154,7 @@ export function useWallet(){
   catch(e){setError(e instanceof Error?e.message:'Unable to check holdings.');await sync()}
   finally{running.current=false;setBusy(null);if(accountChanged.current)void revoke(false)}
  },[apply,sync,revoke]);
- const remember=useCallback((item:WalletWish)=>{setHistory(old=>[item,...old.filter(w=>w.id!==item.id)].slice(0,60))},[]);
+ const remember=useCallback((item:WalletWish)=>{setHistory([item])},[]);
  return {wallet,history,ready,busy,error,detected,mobile,connect,disconnect:()=>revoke(true),refresh,sync,remember,clearError:()=>setError('')};
 }
 export type WalletController=ReturnType<typeof useWallet>;

@@ -35,3 +35,4 @@ Allow five seconds between launches. Each new wish gets a fresh balance check.
 Post a verified wish to unlock voting. Tap the heart on another wallet’s wish to like it, or tap again to remove your like. Each wallet has one like per wish. You cannot like your own wishes.
 
 When the countdown ends, the 25 most-liked wishes will share the creator fees. Voting closes on **January 1, 2027 at 00:00 UTC**. The Top 25 includes wishes with at least one like, ranked by likes across the entire public feed. Earlier wishes win ties.
+\n\n## Replacing your wish\n\nEach wallet has one active wish per round. Confirm **Replace wish** to remove your previous wish, its link and its likes. Your new wish starts at zero likes. Cancel to keep the original. Replacements lock when voting ends.\n

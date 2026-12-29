@@ -169,6 +169,7 @@ export default function Home(){
     const sync=async()=>{
       try{
         const r=await fetch('/api/launches?id='+encodeURIComponent(id),{cache:'no-store',signal:controller.signal});
+        if(r.status===404&&!controller.signal.aborted)setShared(old=>old?.id===id?null:old);
         if(!r.ok)return;
         const row=await r.json() as Launch;
         if(!controller.signal.aborted)setShared(old=>old?.id===id?row:old);
@@ -177,10 +178,20 @@ export default function Home(){
     void sync();const timer=setInterval(sync,10000);
     return ()=>{controller.abort();clearInterval(timer)};
   },[shared?.id,wallet?.address,revision]);
-  const launch=async(e:React.FormEvent)=>{e.preventDefault();if(busy)return;if(!holder){openWallet();if(wallet?.mintConfigured)void walletControl.refresh();return}setBusy(true);
-    try{const response=await fetch('/api/launches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wish:wish.trim()||'Happy New Year 2027!',color,shape:'portrait',client:client.current||crypto.randomUUID()})});const data=await response.json() as Launch & {error?:string};if(!response.ok){if(response.status===401||response.status===403||response.status===503)void walletControl.sync();throw Error(data.error||'Unable to launch.')}const item=data;
+  const replaceDialog=useRef<HTMLDialogElement>(null);
+  const [prior,setPrior]=useState<{id:string;wish:string}|null>(null);
+  const askReplace=(old:{id:string;wish:string})=>{setPrior(old);replaceDialog.current?.showModal()};
+  const launch=async(e:React.FormEvent)=>{e.preventDefault();if(busy)return;
+    if(holder&&walletControl.history[0]){
+      if(afterNewYear){showNotice('Voting has closed. Your wish is locked.');return}
+      askReplace(walletControl.history[0]);return
+    }
+    await sendWish();
+  };
+  const sendWish=async(replaceId='')=>{if(busy)return;if(!holder){openWallet();if(wallet?.mintConfigured)void walletControl.refresh();return}setBusy(true);
+    try{const response=await fetch('/api/launches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({replaceId,wish:wish.trim()||'Happy New Year 2027!',color,shape:'portrait',client:client.current||crypto.randomUUID()})});const data=await response.json() as Launch & {error?:string;prior?:{id:string;wish:string}};if(!response.ok){if(response.status===409){void walletControl.sync();if(data.prior){askReplace(data.prior);return}}if(response.status===401||response.status===403||response.status===503)void walletControl.sync();throw Error(data.error||'Unable to launch.')}const item=data;
       walletControl.remember(item);
-      known.current.add(item.id);setFeed(f=>[item,...f.filter(x=>x.id!==item.id)].slice(0,40));setTotal(n=>n===null?null:n+1);setShared(item);setSharedOwn(true);setCopied(false);launcher.current(item,.50,.53);setConnected(true);showNotice('Your wish is in the shared sky!');
+      known.current.add(item.id);setFeed(f=>[item,...f.filter(x=>x.walletAddress!==item.walletAddress)].slice(0,40));if(!replaceId)setTotal(n=>n===null?null:n+1);setTop(rows=>rows.filter(x=>x.walletAddress!==item.walletAddress));refresh(n=>n+1);setShared(item);setSharedOwn(true);setCopied(false);launcher.current(item,.50,.53);setConnected(true);showNotice('Your wish is in the shared sky!');
       setWish('');
     }catch(err){showNotice(err instanceof Error?err.message:'Unable to launch. Try again.')}finally{setBusy(false)}
   };
@@ -286,6 +297,13 @@ export default function Home(){
     </div></div>}
     {feedOpen&&<div className="modal-backdrop" onClick={()=>setFeedOpen(false)}><div className="modal wishes-modal" role="dialog" aria-modal="true" aria-labelledby="wishes-title" onClick={e=>e.stopPropagation()}><div className="sheet-handle"/><button className="modal-close icon-btn" onClick={()=>setFeedOpen(false)} aria-label="Close live wishes"><Icon name="close" size={21}/></button><div className="modal-heading"><div className="modal-icon"><Icon name="wishes" size={24}/></div><div><h2 id="wishes-title">{ranking?'Top 25':'Live wishes'}</h2><p>{afterNewYear?'Voting closed · January 1, 00:00 UTC':'Post a wish to like other people’s wishes.'}</p></div></div><p className="vote-note">{ranking?EARLY_ACCESS?'These rankings reset at launch.':'The 25 most-liked wishes share the creator fees. Earlier wishes win ties.':'Tap a heart to like or unlike. Tap a wish to replay.'}</p><div className={'modal-feed'+(ranking?' ranked':'')}>{ranking?(top.length?top.map(wishRow):<p className="vote-note">No likes yet.</p>):feed.map(wishRow)}</div></div></div>}
     {info&&<div className="modal-backdrop" onClick={()=>setInfo(false)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e=>e.stopPropagation()}><div className="sheet-handle"/><button className="modal-close icon-btn" onClick={()=>setInfo(false)} aria-label="Close"><Icon name="close" size={21}/></button><div className="modal-heading"><BrandMark size={48}/><div><h2 id="modal-title">$FIREWORKS</h2><p>{SLOGAN}</p></div></div><p className="about-copy">Watch the shared sky and replay wishes from around the world. Connect a Solana wallet and verify your balance to launch your own firework.</p><div className="token-info"><Icon name="globe" size={23}/><div><strong>Everyone can watch</strong><span>Sending a wish requires a verified balance. Your wallet and balance at launch are displayed publicly. No transaction or token spending is required.</span></div></div><p className="about-copy">{REWARDS} Post a wish to vote. Each wallet can like each other wish once. Voting closes January 1, 2027 at 00:00 UTC. Earlier wishes win ties.</p><details className="art-credits"><summary>Artwork references</summary><p className="art-note">Independent particle portraits derived from the following visual references. No affiliation or endorsement implied.</p><div className="art-links">{PRESETS.map(p=><a href={p.source} target="_blank" rel="noopener noreferrer" key={p.id}>{p.name}</a>)}<a href="https://scarce.city/auctions/original-dogwifhat-meme-hat" target="_blank" rel="noopener noreferrer">Original WIF hat reference</a><a href="https://iq.wiki/wiki/peanut-the-squirrel" target="_blank" rel="noopener noreferrer">Peanut hat reference</a></div></details><button className="launch-button modal-cta" onClick={()=>setInfo(false)}><Icon name="burst" size={22}/> Back to the sky</button></div></div>}
+    <dialog ref={replaceDialog} className="replace-dialog" aria-labelledby="replace-heading" aria-describedby="replace-note" onClose={()=>setPrior(null)}>
+      <Icon name="burst" size={38}/>
+      <h2 id="replace-heading">Replace your wish?</h2>
+      <p className="prior-wish">“{prior?.wish}”</p>
+      <p id="replace-note">Each wallet gets one wish. Replacing it removes the old wish and its likes. Your new wish starts at zero.</p>
+      <div><button autoFocus onClick={()=>replaceDialog.current?.close()}>Cancel</button><button disabled={busy||!prior||afterNewYear} onClick={()=>{if(!prior)return;replaceDialog.current?.close();void sendWish(prior.id)}}>Replace wish</button></div>
+    </dialog>
     {walletOpen&&<WalletDialog controller={walletControl} onClose={()=>setWalletOpen(false)} renderWish={wishRow}/>}
   </main>{introActive&&<IntroLoader/>}</>
 }

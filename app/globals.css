@@ -797,3 +797,11 @@ html:has(.intro-screen){overflow:hidden}
 .fw-mint-note{text-align:center;color:#aba4bd}
 .wallet-modal .wallet-disconnect{background:none;border:none;box-shadow:none;font-size:14px;color:#d1c9df}
 .wallet-modal .wallet-disconnect:hover{background:#ffffff08}
+.replace-dialog{position:fixed;inset:0;margin:auto;width:min(385px,calc(100% - 32px));max-height:90dvh;padding:22px;border-radius:22px;background:linear-gradient(140deg,#21172e,#11111d 60%,#0e201f) padding-box,var(--metal-rim-active) border-box;border:1px solid transparent;color:#faf8ff;box-shadow:0 20px 70px #0009}
+.replace-dialog::backdrop{background:#04030dc9;backdrop-filter:blur(7px)}
+.replace-dialog h2{font-size:22px;margin:10px 0;letter-spacing:-.6px}
+.replace-dialog p{color:#c6bed5;font-size:14px;line-height:1.5}
+.replace-dialog .prior-wish{color:white;overflow-wrap:anywhere;margin:12px 0;padding-left:12px;border-left:2px solid #ad79f6}
+.replace-dialog div{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-top:20px}
+.replace-dialog button{font-weight:650;font-size:14px;min-height:48px;color:white;border:1px solid #484154;border-radius:14px;background:#1f1b2b}
+.replace-dialog button:last-child{background:linear-gradient(115deg,#672fc4,#392963,#066451) padding-box,var(--metal-rim-active) border-box;border-color:transparent}
