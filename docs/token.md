@@ -6,11 +6,7 @@
 
 **$FIREWORKS · Solana**
 
-**CA**
-
-`6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
-
-Open [FIREWORKS](https://fireworkscoin.fun) and use **Menu → CA → Copy** to compare the full address with your wallet.
+The official mint will be published on [FIREWORKS](https://fireworkscoin.fun) at launch.
 
 ## What holders can do
 

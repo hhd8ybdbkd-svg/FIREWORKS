@@ -1,9 +1,5 @@
 # FIREWORKS
 
-**CA**
-
-`6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
-
 **Light up the sky with your $FIREWORKS and make a New Year’s wish!**
 
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.

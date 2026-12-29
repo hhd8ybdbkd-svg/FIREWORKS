@@ -10,7 +10,7 @@ Start with the site address, then confirm the account in your wallet. Refresh th
 
 ## Where is the CA?
 
-Open **Menu → CA** and tap **Copy**. Match the entire address with the mint in your wallet.
+The official mint will be published on [FIREWORKS](https://fireworkscoin.fun) at launch.
 
 ## My wallet opens but the site still says “Connect wallet”
 

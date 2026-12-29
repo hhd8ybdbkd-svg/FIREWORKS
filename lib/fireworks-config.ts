@@ -1,4 +1,4 @@
-export const CONTRACT_ADDRESS: string = '6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump';
+export const CONTRACT_ADDRESS: string = '';
 export const TOKEN_LABEL = '$FIREWORKS';
 export const FIREWORKS_ORIGIN = 'https://fireworkscoin.fun';
 export const FIREWORKS_PLATFORM_ORIGIN = 'https://fireworkscoin.fun';

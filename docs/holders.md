@@ -4,10 +4,6 @@
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
 {% endhint %}
 
-**CA**
-
-`6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
-
 ![Match mint → Add balances → Verify](.gitbook/assets/holders.gif)
 
 One wallet can hold the same token in several accounts. FIREWORKS adds only balances for the $FIREWORKS mint and checks the total before every launch.
@@ -16,7 +12,7 @@ One wallet can hold the same token in several accounts. FIREWORKS adds only bala
 
 ## Identify the token
 
-The **CA** bar inside **Menu** on [fireworkscoin.fun](https://fireworkscoin.fun) shows the $FIREWORKS mint address when configured. Use **Copy** and compare the entire address. Different tokens can share a name and ticker.
+Holder verification is paused until the official mint is published.
 
 ## What gets checked
 

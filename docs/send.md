@@ -4,10 +4,6 @@
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
 {% endhint %}
 
-**CA**
-
-`6vzVRhxbXWH7zVn4CZNqdRam4ow32ThUqhLHLFs6pump`
-
 ![Write → Launch → Celebrate](.gitbook/assets/send.gif)
 
 Write a short message, choose a design and launch it. Once the server accepts your wish, everyone can replay the burst.
@@ -22,7 +18,7 @@ Your **message, wallet address and balance at launch** will be visible to everyo
 
 ## Your first launch
 
-1. Open [FIREWORKS](https://fireworkscoin.fun). Open **Menu** and check the **CA** bar for the current Solana mint.
+1. Open [FIREWORKS](https://fireworkscoin.fun) once the official mint is announced.
 2. [Connect your wallet](wallet.md) and sign the verification message. Wait for the **Holder** badge.
 3. Under **Send your wish**, write up to **72 characters**. Use the counter to see how much room you have left.
 4. Tap the current firework name and [pick a design](fireworks.md). One tap selects it.
