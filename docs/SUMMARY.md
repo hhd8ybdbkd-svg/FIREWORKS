@@ -1,6 +1,6 @@
 # Table of contents
 
-* [🎆 Fireworks](README.md)
+* [🎆 WISH](README.md)
 
 ## The shared sky
 
@@ -18,4 +18,4 @@
 
 ## Open source
 
-* [🎆 Inside FIREWORKS](developers.md)
+* [🎆 Inside WISH](developers.md)

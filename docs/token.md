@@ -4,11 +4,9 @@
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
 {% endhint %}
 
-**$FIREWORKS · Solana**
+**$WISH · Solana**
 
-**$FIREWORKS CA on Solana**
-
-`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+Holder verification and new wishes are paused.
 
 ## What holders can do
 

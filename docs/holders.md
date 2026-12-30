@@ -6,15 +6,13 @@
 
 ![Match mint → Add balances → Verify](.gitbook/assets/holders.gif)
 
-One wallet can hold the same token in several accounts. FIREWORKS adds only balances for the $FIREWORKS mint and checks the total before every launch.
+One wallet can hold the same token in several accounts. WISH adds only balances for the $WISH mint and checks the total before every launch.
 
-**Any positive balance of $FIREWORKS on Solana qualifies.** Launching a wish does not spend, transfer or burn tokens. There is no launch transaction or network fee.
+**Any positive balance of $WISH on Solana qualifies.** Launching a wish does not spend, transfer or burn tokens. There is no launch transaction or network fee.
 
 ## Identify the token
 
-**$FIREWORKS CA on Solana**
-
-`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+Holder verification and new wishes are paused.
 
 ## What gets checked
 

@@ -41,7 +41,7 @@
 @media(max-width:380px){.sky{height:clamp(310px,44dvh,385px);min-height:310px}.fireworks{top:130px;height:calc(100% - 130px)}}
 @media(max-height:680px) and (max-width:760px){.sky{height:315px;min-height:310px}.fireworks{top:138px;height:calc(100% - 138px)}}
 
-/* FIREWORKS — one visual system, with Solana-inspired signature and glass surfaces. */
+/* WISH — one visual system, with Solana-inspired signature and glass surfaces. */
 :root{
  --bg:#0e0e19;--surface:#181626;--surface-deep:#11121d;--line:#cbb6ff19;
  --violet:#9945ff;--mint:#14f195;--ink:#121025;
@@ -202,7 +202,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #6df5
 .preset-card.selected,.preset-card:hover{background:linear-gradient(150deg,#302040 0%,#161b29 50%,#184434 100%) padding-box,var(--signature-rim) border-box}
 .preset-check{--glyph-ink:#fff;border:1px solid #e8d8ff44}
 
-/* Original FIREWORKS asset and fine-line, duotone controls. */
+/* Original WISH asset and fine-line, duotone controls. */
 .brand-mark{display:block;flex:none;object-fit:contain;aspect-ratio:1;border-radius:12px;background:#060615;box-shadow:0 3px 14px #9a45ff24,inset 0 0 0 1px #b69aff25;border:1px solid #a68ae633}
 .wordmark .brand-mark{width:44px;height:44px}
 .wordmark{gap:11px}
@@ -290,7 +290,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #6df5
 }
 .modal-heading>.brand-picture .brand-mark{box-shadow:var(--met-bevel),0 4px 16px #9945ff29}
 
-/* PRISM: the dark, faceted luminous finish of the FIREWORKS emblem.
+/* PRISM: the dark, faceted luminous finish of the WISH emblem.
    A dark titanium rim surrounds colored optical reflections on a smoked-glass face. */
 :root{
  --metal-rim:linear-gradient(145deg,#67517e 0%,#36263f 16%,#20172d 29%,#655179 43%,#4a424f 56%,#182b27 72%,#37705c 86%,#253b35 100%);
@@ -407,7 +407,7 @@ body{background:radial-gradient(ellipse at 8% -10%,#2d13441e 0%,transparent 50%)
 
 .brand-picture{display:block;flex:none;line-height:0}
 
-/* Four-second FIREWORKS opening show, composed of real live particle bursts. */
+/* Four-second WISH opening show, composed of real live particle bursts. */
 .intro-screen{
  position:fixed;inset:0;z-index:100;isolation:isolate;display:grid;place-items:center;overflow:hidden;
  background:#07060f;animation:intro-exit 4s cubic-bezier(.45,0,.2,1) both;
@@ -822,4 +822,4 @@ html:has(.sky-film[open]){overflow:hidden}
 .film-frame video{pointer-events:none}
 .film-gesture{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:7%;cursor:pointer;color:white;background:linear-gradient(transparent 45%,#03020cd9);font-size:clamp(14px,2vw,18px);font-weight:600;text-shadow:0 2px 6px black}
 .film-gesture:focus-visible{outline:2px solid #65ffcc;outline-offset:-4px}
-.sky-film .film-gesture{background:linear-gradient(transparent 46%,#040414ed),url(https://fireworkscoin.fun/solana-fireworks-2027.jpg) center/cover no-repeat;z-index:1;touch-action:manipulation;text-decoration:none}
+.sky-film .film-gesture{background:linear-gradient(transparent 46%,#040414ed),url(https://wish.gokudev.chatgpt.site/solana-fireworks-2027.jpg) center/cover no-repeat;z-index:1;touch-action:manipulation;text-decoration:none}

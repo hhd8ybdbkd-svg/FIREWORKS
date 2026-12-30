@@ -10,9 +10,7 @@ Start with the site address, then confirm the account in your wallet. Refresh th
 
 ## Where is the CA?
 
-**$FIREWORKS CA on Solana**
-
-`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+Holder verification and new wishes are paused.
 
 ## My wallet opens but the site still says “Connect wallet”
 

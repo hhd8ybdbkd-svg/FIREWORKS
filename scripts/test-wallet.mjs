@@ -6,7 +6,7 @@ const {publicKey,privateKey}=generateKeyPairSync('ed25519'),pub=publicKey.export
 const mint=encode58(new Uint8Array(32).fill(7));
 assert.deepEqual(Buffer.from(decodeWalletAddress(address)),pub);
 assert.equal(decodeWalletAddress('not a wallet'),null);
-const message='FIREWORKS verification '+randomHex();
+const message='WISH verification '+randomHex();
 const signature=sign(null,Buffer.from(message),privateKey).toString('base64');
 assert.equal(await verifyWalletSignature(address,message,signature),true);
 assert.equal(await verifyWalletSignature(address,message+'changed',signature),false);
@@ -29,5 +29,5 @@ assert.deepEqual(parseHoldingResponse(data(token('123456789'),token('1000001')),
 assert.equal(formatHoldingAmount('124456790',6),'124.45679');
 assert.equal(formatHoldingAmount('12345678901234567890000',6),'12,345,678,901,234,567.89');
 assert.equal(parseHoldingResponse(data(token('1'),token('1',address,mint,9)),address,mint).status,'unavailable');
-for(const name of ['Phantom','Solflare']){const link=new URL(walletBrowseLink(name,'https://fireworkscoin.fun/?wishId=example'));const dest=new URL(decodeURIComponent(link.pathname.split('/').at(-1)));assert.equal(redirectWalletFromQuery(dest.search),name);assert.equal(dest.searchParams.get('wishId'),'example');assert.equal(link.searchParams.get('ref'),'https://fireworkscoin.fun');assert.equal(link.origin,name==='Phantom'?'https://phantom.com':'https://solflare.com');}
+for(const name of ['Phantom','Solflare']){const link=new URL(walletBrowseLink(name,'https://wish.gokudev.chatgpt.site/?wishId=example'));const dest=new URL(decodeURIComponent(link.pathname.split('/').at(-1)));assert.equal(redirectWalletFromQuery(dest.search),name);assert.equal(dest.searchParams.get('wishId'),'example');assert.equal(link.searchParams.get('ref'),'https://wish.gokudev.chatgpt.site');assert.equal(link.origin,name==='Phantom'?'https://phantom.com':'https://solflare.com');}
 console.log('PASS: exact multi-account token balances and official mobile handoff links.');

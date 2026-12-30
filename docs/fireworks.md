@@ -22,7 +22,7 @@ Tap the design name beside your wish to open the animated picker. The checkmark 
 | Animals | Ponke, Popcat, PNUT, PENGU |
 | Internet classics | Chill Guy, GIGACHAD, Trollface, Wojak |
 
-Try **2027** for a midnight toast or **Solana** for three luminous bars in violet and mint. The design only changes the display. Every launch uses the same $FIREWORKS holder check.
+Try **2027** for a midnight toast or **Solana** for three luminous bars in violet and mint. The design only changes the display. Every launch uses the same $WISH holder check.
 
 ## How a burst works
 

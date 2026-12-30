@@ -1,16 +1,14 @@
-# FIREWORKS
+# WISH
 
-**$FIREWORKS CA on Solana**
+Holder verification and new wishes are paused.
 
-`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
-
-**Light up the sky with your $FIREWORKS and make a New Year’s wish!**
+**Light up the sky with $WISH and make a New Year’s wish!**
 
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
 
-[Open the sky](https://fireworkscoin.fun) · [GitBook](https://docs.fireworkscoin.fun/) · [Watch the film](https://fireworkscoin.fun/skyline.mp4) · [Follow on X](https://x.com/fireworksmeme)
+[Open the sky](https://wish.gokudev.chatgpt.site) · [GitBook](https://docs.fireworkscoin.fun/) · [Follow on X](https://x.com/fireworksmeme)
 
-FIREWORKS is a shared New Year 2027 celebration on Solana. Watch the countdown to midnight UTC, choose a particle formation and send a wish. Anyone can watch and replay fireworks.
+WISH is a shared New Year 2027 celebration on Solana. Watch the countdown to midnight UTC, choose a particle formation and send a wish. Anyone can watch and replay fireworks.
 
 ## How holder access works
 

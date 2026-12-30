@@ -14,7 +14,7 @@ export async function GET(request:Request) {
 }
 export async function POST(request:Request) {
   try {
-    if(!sameSiteMutation(request))return Response.json({error:'Please send your wish from the FIREWORKS website.'},{status:403});
+    if(!sameSiteMutation(request))return Response.json({error:'Please send your wish from the WISH website.'},{status:403});
     const body = await request.json() as Record<string,unknown>;
     if(body.action==='like')return await setWishLike(request,body);
     const clean = (v:unknown,max:number) => typeof v==='string' ? v.trim().replace(/[\x00-\x1F\x7F]/g,'').slice(0,max) : '';
@@ -43,7 +43,7 @@ export async function POST(request:Request) {
     const holder=identity.status==='holder'&&identity.balanceAtomic!==null&&identity.tokenDecimals!==null;
     if(!holder){
       if(identity?.status==='unavailable')return Response.json({error:'Holder verification is temporarily unavailable. Please try again.'},{status:503});
-      return Response.json({error:identity?.status==='pending'?'Wishes unlock once the official $FIREWORKS token is announced.':'Only verified '+TOKEN_LABEL+' holders can launch wishes.'},{status:403});
+      return Response.json({error:identity?.status==='pending'?'Wishes unlock once the official $WISH token is announced.':'Only verified '+TOKEN_LABEL+' holders can launch wishes.'},{status:403});
     }
     const item={id:crypto.randomUUID(),walletAddress:session.address,balanceAtomic:identity.balanceAtomic,tokenDecimals:identity.tokenDecimals,wish,color,shape,createdAt:now,holder};
     // Compare the confirmed ID inside the write transaction. A concurrent change

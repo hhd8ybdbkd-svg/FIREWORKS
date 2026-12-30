@@ -17,7 +17,7 @@ export const PRESETS = [
  {id:'trollface',name:'Trollface',color:'#eeeae1',source:'https://knowyourmeme.com/memes/trollface',feature:'Asymmetrical smiling face with dramatic eyebrows and enormous crooked grin.'},
  {id:'wojak',name:'Wojak',color:'#e4ddcf',source:'https://knowyourmeme.com/memes/wojak',feature:'Bald head, downcast eyes, expressive frown and narrow neck.'},
  {id:'pumpfun',name:'Pump.fun',color:'#71ec9a',source:'https://pump.fun/',feature:'Diagonal green and white capsule.'},
- {id:'newyear2027',name:'2027',color:'#a985ff',source:'https://fireworkscoin.fun/',feature:'Original four-digit New Year formation in the signature Solana gradient.'}
+ {id:'newyear2027',name:'2027',color:'#a985ff',source:'https://wish.gokudev.chatgpt.site/',feature:'Original four-digit New Year formation in the signature Solana gradient.'}
 ] as const;
 export type Preset = typeof PRESETS[number];
 export type PresetId = Preset['id'];

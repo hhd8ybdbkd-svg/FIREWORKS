@@ -11,7 +11,7 @@ import {TOKEN_LABEL,CONTRACT_ADDRESS,SLOGAN,REWARDS,VOTING_END} from '../lib/fir
 
 const X_PROFILE_URL: string = 'https://x.com/fireworksmeme';
 
-const X_LINK = X_PROFILE_URL || 'https://x.com/intent/tweet?text='+encodeURIComponent('$FIREWORKS | '+SLOGAN)+'&url='+encodeURIComponent('https://fireworkscoin.fun');
+const X_LINK = X_PROFILE_URL || 'https://x.com/intent/tweet?text='+encodeURIComponent('$WISH | '+SLOGAN)+'&url='+encodeURIComponent('https://wish.gokudev.chatgpt.site');
 const INTRO_DURATION = 4000;
 type Launch=WalletWish & {likes?:number;liked?:boolean};
 type Rocket={id:PresetId;x:number;y:number;tx:number;ty:number;start:number;duration:number;message?:Launch};
@@ -111,12 +111,12 @@ function IntroLoader(){
     if(!reduced)frame=requestAnimationFrame(paint);
     return()=>{cancelAnimationFrame(frame);observer.disconnect()};
   },[]);
-  return <div className="intro-screen" role="status" aria-label="Loading FIREWORKS">
+  return <div className="intro-screen" role="status" aria-label="Loading WISH">
     <div className="intro-atmosphere" aria-hidden="true"/>
     <div className="intro-stars" aria-hidden="true">{Array.from({length:30},(_,i)=><i key={i} style={{'--sx':((i*37+9)%100)+'%','--sy':((i*23+11)%100)+'%','--sd':((i%7)*.19)+'s','--ss':(i%4===0?'2px':'1px')} as React.CSSProperties}/>)}</div>
     <div className="intro-content">
       <div className="intro-showcase" aria-hidden="true"><canvas ref={ref} className="intro-fireworks"/></div>
-      <div className="intro-brand"><span className="intro-year">2027</span><strong>FIREWORKS</strong><p>Light up the sky with your $FIREWORKS</p></div>
+      <div className="intro-brand"><span className="intro-year">2027</span><strong>WISH</strong><p>Light up the sky with $WISH</p></div>
       <div className="intro-progress" aria-hidden="true"><span/></div>
     </div>
   </div>
@@ -134,7 +134,7 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
   const [source,setSource]=useState<'mp4'|'download'|'webm'|'failed'>('mp4');
   const [waiting,setWaiting]=useState(false);
   const appleTouch=typeof navigator!=='undefined'&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
-  const mp4=appleTouch?'https://fireworkscoin.fun/skyline-mobile.mp4':'https://fireworkscoin.fun/skyline.mp4';
+  const mp4=appleTouch?'https://wish.gokudev.chatgpt.site/skyline-mobile.mp4':'https://wish.gokudev.chatgpt.site/skyline.mp4';
   const startFilm=useCallback(()=>{
     const video=film.current;
     if(!video||!video.getAttribute('src'))return;
@@ -180,21 +180,21 @@ function IntroFilm({dismiss}:{dismiss:()=>void}){
         setWaiting(false);
         load(url);
       }).catch(()=>{if(film.current===v)setSource(s=>s==='download'?'webm':s)});
-    }else load(source==='mp4'?mp4:'https://fireworkscoin.fun/skyline.webm');
+    }else load(source==='mp4'?mp4:'https://wish.gokudev.chatgpt.site/skyline.webm');
     return ()=>{controller.abort();window.clearTimeout(timer);if(url)URL.revokeObjectURL(url)};
   },[source,mp4]);
-  return <dialog ref={dialog} className="sky-film" aria-label="FIREWORKS film"
+  return <dialog ref={dialog} className="sky-film" aria-label="WISH film"
     onCancel={dismiss} onClick={e=>{if(e.target===e.currentTarget)dismiss()}}>
     <div>
-      <header><BrandMark size={30}/><strong>$FIREWORKS</strong>
+      <header><BrandMark size={30}/><strong>$WISH</strong>
         <button type="button" aria-label="Close video" onClick={dismiss}><Icon name="close" size={22}/></button>
       </header>
       <div className="film-frame">
-        <video ref={film} autoPlay playsInline preload="auto" disablePictureInPicture disableRemotePlayback poster="https://fireworkscoin.fun/solana-fireworks-2027.jpg"
+        <video ref={film} autoPlay playsInline preload="auto" disablePictureInPicture disableRemotePlayback poster="https://wish.gokudev.chatgpt.site/solana-fireworks-2027.jpg"
           onPlaying={()=>{setPlaying(true);setBlocked(false)}} onTimeUpdate={e=>{const v=e.currentTarget;if(v.currentTime>0&&!v.paused)setPlaying(true)}}
           onPause={e=>{setPlaying(false);if(e.currentTarget.currentTime>0)setBlocked(true)}} onEnded={dismiss}
           onError={e=>{if(e.currentTarget.error)setSource(s=>s==='mp4'?'download':s==='download'?'webm':'failed')}}
-          aria-label="Light up the sky with your FIREWORKS"/>
+          aria-label="Light up the sky with your WISH"/>
         {!playing&&(source==='failed'?<a className="film-gesture" href={mp4}>Open the film ↗</a>:
           <div className="film-gesture" role="button" tabIndex={0} onClick={startFilm}
             onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startFilm()}}}>
@@ -210,7 +210,7 @@ export default function Home(){
   useEffect(()=>{
     const timer=window.setTimeout(()=>{
       const params=new URLSearchParams(location.search);
-      setFilmOpen(!params.has('wishId')&&!params.has('wallet'));
+      setFilmOpen(!!CONTRACT_ADDRESS&&!params.has('wishId')&&!params.has('wallet'));
       setIntroActive(false);
     },INTRO_DURATION);
     return()=>window.clearTimeout(timer)
@@ -287,7 +287,7 @@ export default function Home(){
   const makeLink=()=>{if(!shared)return '';const url=new URL(location.origin);url.search=new URLSearchParams({wishId:shared.id}).toString();return url.toString()};
   const copy=async()=>{try{await navigator.clipboard.writeText(makeLink());setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{showNotice('Copy failed. Please try sharing on X.')}};
   const copyContract=async()=>{if(!CONTRACT_ADDRESS)return;try{await navigator.clipboard.writeText(CONTRACT_ADDRESS);setCaCopied(true);setTimeout(()=>setCaCopied(false),2000)}catch{showNotice('Could not copy the contract address. Please try again.')}};
-  const shareX=()=>{window.open('https://x.com/intent/tweet?text='+encodeURIComponent((sharedOwn?'I sent my wish into the 2027 sky with $FIREWORKS.':'A wish for 2027 from the $FIREWORKS shared sky.')+'\n“'+shared?.wish+'”')+'&url='+encodeURIComponent(makeLink()),'_blank','noopener,noreferrer')};
+  const shareX=()=>{window.open('https://x.com/intent/tweet?text='+encodeURIComponent((sharedOwn?'I sent my wish into the 2027 sky with $WISH.':'A wish for 2027 from the $WISH shared sky.')+'\n“'+shared?.wish+'”')+'&url='+encodeURIComponent(makeLink()),'_blank','noopener,noreferrer')};
   const numbers=countdown(now?VOTING_END-now:0);
   const activePreset=presetFor(color);
   const pickPreset=(p:Preset)=>{setColor(p.id);setCustomize(false);if(window.innerWidth<=760)window.scrollTo({top:0,behavior:'smooth'});try{localStorage.setItem('fireworks-preset',p.id)}catch{};if(holder)launcher.current({id:'preview',walletAddress:'',balanceAtomic:'0',tokenDecimals:0,wish:'',color:p.id,shape:'portrait',createdAt:Date.now()},.5,.48)};
@@ -317,14 +317,14 @@ export default function Home(){
 
   return <><main className="app" inert={introActive||filmOpen}>
     <header className="topbar">
-      <a className="wordmark" href="/" aria-label="FIREWORKS home"><BrandMark size={39}/><span><b>$FIREWORKS</b><small>New Year 2027</small></span></a>
+      <a className="wordmark" href="/" aria-label="WISH home"><BrandMark size={39}/><span><b>$WISH</b><small>New Year 2027</small></span></a>
       <div className="top-actions">
         <button className={'icon-btn wallet-nav'+(wallet?' wallet-connected':'')+(holder?' wallet-verified':'')} onClick={openWallet} title={wallet?'Your wallet':'Connect Wallet'} aria-label={wallet?'Your wallet':'Connect Wallet'}><Icon name={holder?'shield':'wallet'} size={23}/><span className="wallet-nav-label">{wallet?(holder?'Holder':wallet.address.slice(0,4)+'…'+wallet.address.slice(-4)):'Connect Wallet'}</span>{wallet&&<span className="wallet-nav-dot"/>}</button>
         <button className="icon-btn menu-trigger" popoverTarget="project-menu" aria-label="Menu" title="Menu">
           <Icon name="menu" size={24}/>
         </button>
       </div>
-      <nav id="project-menu" popover="auto" aria-label="FIREWORKS menu" onClick={e=>{
+      <nav id="project-menu" popover="auto" aria-label="WISH menu" onClick={e=>{
         if((e.target as Element).closest('a,.menu-about'))e.currentTarget.hidePopover();
       }}>
         <div className="menu-head"><strong>Menu</strong><button className="icon-btn" popoverTarget="project-menu" popoverTargetAction="hide" aria-label="Close menu"><Icon name="close" size={20}/></button></div>
@@ -338,7 +338,7 @@ export default function Home(){
           <button type="button" className="menu-item" role="switch" aria-label="Sound" aria-checked={sound} onClick={toggleSound}>
             <Icon name={sound?'sound':'mute'} size={22}/>Sound<span className="menu-switch"/>
           </button>
-          <button type="button" className="menu-item menu-about" onClick={()=>setInfo(true)}><Icon name="info" size={22}/>About FIREWORKS<Icon name="arrow" size={16}/></button>
+          <button type="button" className="menu-item menu-about" onClick={()=>setInfo(true)}><Icon name="info" size={22}/>About WISH<Icon name="arrow" size={16}/></button>
         </div>
 
         {([
@@ -362,7 +362,7 @@ export default function Home(){
       </section>
       <aside className="side">
         <section className="control-panel" aria-label="Launch your firework">
-          <div className="control-heading"><div><h2>Send your wish</h2><p>{holder?'Light up the shared sky.':'Available to $FIREWORKS holders.'}</p></div>{holder?<span className="holder-heading"><Icon name="shield" size={19}/> Holder</span>:<div className="heading-emblem"><Icon name="spark" size={31}/></div>}</div>
+          <div className="control-heading"><div><h2>Send your wish</h2><p>{holder?'Light up the shared sky.':'Available to $WISH holders.'}</p></div>{holder?<span className="holder-heading"><Icon name="shield" size={19}/> Holder</span>:<div className="heading-emblem"><Icon name="spark" size={31}/></div>}</div>
           <form className="composer" onSubmit={launch}>
             <div className="composer-top"><div className="wish-input"><Icon name="message" size={21}/><input aria-label="Your wish, optional" placeholder="Wish (optional)" value={wish} onChange={e=>setWish(e.target.value)} maxLength={72}/><span className="char-count">{wish.length}/72</span></div>
             <button type="button" className="customize-button" onClick={()=>setCustomize(true)} aria-label={'Choose firework style, selected '+activePreset.name}><Icon name="style" size={22}/><span>{activePreset.name}</span><span className="style-chevron" aria-hidden="true"/></button></div>
@@ -384,7 +384,7 @@ export default function Home(){
       <div className="preset-grid">{PRESETS.map((p,i)=>{const isActive=p.id===activePreset.id;return <button type="button" className={'preset-card'+(isActive?' selected':'')} key={p.id} aria-pressed={isActive} aria-label={p.name} onClick={()=>pickPreset(p)} style={{'--preview-color':p.color} as React.CSSProperties}><span className="preset-art"><FireworkPreview id={p.id} seed={i+1}/></span>{isActive&&<span className="preset-check" aria-hidden="true"><Icon name="check" size={15}/></span>}<span className="preset-name">{p.name}</span></button>})}</div>
     </div></div>}
     {feedOpen&&<div className="modal-backdrop" onClick={()=>setFeedOpen(false)}><div className="modal wishes-modal" role="dialog" aria-modal="true" aria-labelledby="wishes-title" onClick={e=>e.stopPropagation()}><div className="sheet-handle"/><button className="modal-close icon-btn" onClick={()=>setFeedOpen(false)} aria-label="Close live wishes"><Icon name="close" size={21}/></button><div className="modal-heading"><div className="modal-icon"><Icon name="wishes" size={24}/></div><div><h2 id="wishes-title">{ranking?'Top 25':'Live wishes'}</h2><p>{afterNewYear?'Voting closed · January 1, 00:00 UTC':'Post a wish to like other people’s wishes.'}</p></div></div><p className="vote-note">{ranking?'The 25 most-liked wishes share the creator fees. Earlier wishes win ties.':'Tap a heart to like or unlike. Tap a wish to replay.'}</p><div className={'modal-feed'+(ranking?' ranked':'')}>{ranking?(top.length?top.map(wishRow):<p className="vote-note">No likes yet.</p>):feed.map(wishRow)}</div></div></div>}
-    {info&&<div className="modal-backdrop" onClick={()=>setInfo(false)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e=>e.stopPropagation()}><div className="sheet-handle"/><button className="modal-close icon-btn" onClick={()=>setInfo(false)} aria-label="Close"><Icon name="close" size={21}/></button><div className="modal-heading"><BrandMark size={48}/><div><h2 id="modal-title">$FIREWORKS</h2><p>{SLOGAN}</p></div></div><p className="about-copy">Watch the shared sky and replay wishes from around the world. Connect a Solana wallet and verify your balance to launch your own firework.</p><div className="token-info"><Icon name="globe" size={23}/><div><strong>Everyone can watch</strong><span>Sending a wish requires a verified balance. Your wallet and balance at launch are displayed publicly. No transaction or token spending is required.</span></div></div><p className="about-copy">{REWARDS} Post a wish to vote. Each wallet can like each other wish once. Voting closes January 1, 2027 at 00:00 UTC. Earlier wishes win ties.</p><details className="art-credits"><summary>Artwork references</summary><p className="art-note">Independent particle portraits derived from the following visual references. No affiliation or endorsement implied.</p><div className="art-links">{PRESETS.map(p=><a href={p.source} target="_blank" rel="noopener noreferrer" key={p.id}>{p.name}</a>)}<a href="https://scarce.city/auctions/original-dogwifhat-meme-hat" target="_blank" rel="noopener noreferrer">Original WIF hat reference</a><a href="https://iq.wiki/wiki/peanut-the-squirrel" target="_blank" rel="noopener noreferrer">Peanut hat reference</a></div></details><button className="launch-button modal-cta" onClick={()=>setInfo(false)}><Icon name="burst" size={22}/> Back to the sky</button></div></div>}
+    {info&&<div className="modal-backdrop" onClick={()=>setInfo(false)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={e=>e.stopPropagation()}><div className="sheet-handle"/><button className="modal-close icon-btn" onClick={()=>setInfo(false)} aria-label="Close"><Icon name="close" size={21}/></button><div className="modal-heading"><BrandMark size={48}/><div><h2 id="modal-title">$WISH</h2><p>{SLOGAN}</p></div></div><p className="about-copy">Watch the shared sky and replay wishes from around the world. Connect a Solana wallet and verify your balance to launch your own firework.</p><div className="token-info"><Icon name="globe" size={23}/><div><strong>Everyone can watch</strong><span>Sending a wish requires a verified balance. Your wallet and balance at launch are displayed publicly. No transaction or token spending is required.</span></div></div><p className="about-copy">{REWARDS} Post a wish to vote. Each wallet can like each other wish once. Voting closes January 1, 2027 at 00:00 UTC. Earlier wishes win ties.</p><details className="art-credits"><summary>Artwork references</summary><p className="art-note">Independent particle portraits derived from the following visual references. No affiliation or endorsement implied.</p><div className="art-links">{PRESETS.map(p=><a href={p.source} target="_blank" rel="noopener noreferrer" key={p.id}>{p.name}</a>)}<a href="https://scarce.city/auctions/original-dogwifhat-meme-hat" target="_blank" rel="noopener noreferrer">Original WIF hat reference</a><a href="https://iq.wiki/wiki/peanut-the-squirrel" target="_blank" rel="noopener noreferrer">Peanut hat reference</a></div></details><button className="launch-button modal-cta" onClick={()=>setInfo(false)}><Icon name="burst" size={22}/> Back to the sky</button></div></div>}
     <dialog ref={replaceDialog} className="replace-dialog" aria-labelledby="replace-heading" aria-describedby="replace-note" onClose={()=>setPrior(null)}>
       <Icon name="burst" size={38}/>
       <h2 id="replace-heading">Replace your wish?</h2>

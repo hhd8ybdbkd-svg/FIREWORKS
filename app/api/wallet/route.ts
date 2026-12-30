@@ -16,7 +16,7 @@ export async function GET(req:Request){
  }catch{return privateJson({error:'Wallet service is temporarily unavailable.'},503)}
 }
 export async function POST(req:Request){
- if(!sameSiteMutation(req))return privateJson({error:'Please connect from the FIREWORKS website.'},403);
+ if(!sameSiteMutation(req))return privateJson({error:'Please connect from the WISH website.'},403);
  try{
    if(Number(req.headers.get('content-length')||0)>4096)return privateJson({error:'Invalid wallet request.'},413);
    const raw=await req.text();if(raw.length>4096)return privateJson({error:'Invalid wallet request.'},413);
@@ -36,7 +36,7 @@ export async function POST(req:Request){
      if(!decodeWalletAddress(address))return privateJson({error:'Invalid Solana wallet address.'},400);
      const id=randomHex(16),browserKey=randomHex(),expiresAt=now+CHALLENGE_AGE*1000;
      const origin=req.headers.get('origin')||new URL(req.url).origin;
-     const message=`${new URL(origin).host} wants you to sign in with your Solana account:\n${address}\n\nSign to verify wallet ownership for FIREWORKS and save your wishes. Sending a wish publishes your wallet address and verified token balance at launch. No transaction, token approval, or payment is requested.\n\nURI: ${origin}\nVersion: 1\nChain ID: solana:mainnet\nNonce: ${id}\nIssued At: ${new Date(now).toISOString()}\nExpiration Time: ${new Date(expiresAt).toISOString()}`;
+     const message=`${new URL(origin).host} wants you to sign in with your Solana account:\n${address}\n\nSign to verify wallet ownership for WISH and save your wishes. Sending a wish publishes your wallet address and verified token balance at launch. No transaction, token approval, or payment is requested.\n\nURI: ${origin}\nVersion: 1\nChain ID: solana:mainnet\nNonce: ${id}\nIssued At: ${new Date(now).toISOString()}\nExpiration Time: ${new Date(expiresAt).toISOString()}`;
      // Reclaim expired challenges and replace the prior challenge for this browser.
      const previous=cookieValue(req,CHALLENGE_COOKIE);
      if(previous)await db.delete(walletChallenges).where(eq(walletChallenges.browserHash,await hashString(previous)));

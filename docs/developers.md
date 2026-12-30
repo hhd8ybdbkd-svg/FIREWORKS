@@ -1,8 +1,6 @@
-# 🎆 Inside FIREWORKS
+# 🎆 Inside WISH
 
-**$FIREWORKS CA on Solana**
-
-`GhQrPSpZ6pZ4QqSUa6VGG1zWEq7nyMvw7ouL57Wzpump`
+Holder verification and new wishes are paused.
 
 {% hint style="success" %}
 **The 25 most-liked wishes will share the creator fee pot.** Voting closes on January 1, 2027 at 00:00 UTC.
@@ -22,7 +20,7 @@ Use Node.js 24 and npm.
 
 ```bash
 git clone https://github.com/hhd8ybdbkd-svg/FIREWORKS.git
-cd FIREWORKS
+cd WISH
 npm install
 npm run db:local
 npm run dev
@@ -40,7 +38,7 @@ Open the local address printed by Wrangler. A fresh database has no wishes. If y
 ## Read the public feed
 
 ```bash
-curl https://fireworkscoin.fun/api/launches
+curl https://wish.gokudev.chatgpt.site/api/launches
 ```
 
 The response includes the latest 40 verified wishes at most and the total count. Use `GET /api/launches?id=<wish-id>` for one wish. Treat `balanceAtomic` as an integer string and use `tokenDecimals` to position the decimal point.
